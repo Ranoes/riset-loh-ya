@@ -6,7 +6,7 @@ Paket plugin Antigravity untuk membantu penyusunan skripsi S1 **Nonimplementatif
 
 ```powershell
 # Install langsung dari repositori GitHub
-agy plugin install https://github.com/<owner>/riset-loh-ya
+agy plugin install https://github.com/Ranoes/riset-loh-ya
 
 # Atau validasi & aktifkan secara lokal
 agy plugin validate . --strict
