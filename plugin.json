@@ -1,0 +1,12 @@
+{
+  "name": "riset-loh-ya",
+  "displayName": "Riset Loh Ya — Skripsi RDMC × FILKOM",
+  "version": "1.0.0",
+  "description": "Paket skill penulisan skripsi kuantitatif FILKOM UB v3.0 terintegrasi Research Design Model Canvas (RDMC), gate persetujuan per tahap, audit baris & bukti, sitasi Harvard-Anglia, dan generator .docx resmi.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Inisialisasi workspace skripsi saya",
+    "Bantu cari dan validasi topik skripsi sesuai MK pilihan saya",
+    "Audit draf Bab 1 saya terhadap checklist RDMC"
+  ]
+}

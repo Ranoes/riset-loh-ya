@@ -1,0 +1,34 @@
+# Log Data & Hasil Pengolahan (Tahap 5 -> Bab 4, 5, 6, & Abstrak)
+
+Catat **hanya angka dan fakta terukur** hasil pengolahan data Anda di sini agar penulisan Bab 4, Bab 5, Bab 6, dan Abstrak di berbagai sesi chat tetap akurat dan tidak pernah mengarang angka.
+
+---
+
+## 1. Ringkasan Pengumpulan Data & Sampel (`M04`)
+- **Periode & Lokasi Pengumpulan Data:** [...]
+- **Target Sampel vs Data Terkumpul:** [...]
+- **Data Valid Setelah Praproses/Cleaning:** [...] *(jelaskan alasan data gugur jika ada)*
+
+## 2. Hasil Uji Validitas & Reliabilitas Instrumen (`M03`)
+*(Isi jika menggunakan kuesioner/tes)*
+
+| Variabel / Konstruk | Jumlah Item Awal -> Valid | Rentang r-hitung / Loading | Nilai Reliabilitas (Cronbach's Alpha / CR) | Status |
+| :--- | :---: | :---: | :---: | :---: |
+| ... | ... | ... | ... | ... |
+
+## 3. Hasil Uji Prasyarat / Kenormalan (`M05`)
+- **Uji Normalitas (Shapiro-Wilk / Kolmogorov-Smirnov / dll.):** [...]
+- **Uji Asumsi Lain (Homogenitas / Multikolinearitas / Heteroskedastisitas, jika ada):** [...]
+- **Keputusan Jalur Uji Statistik:** [Parametrik / Nonparametrik]
+
+## 4. Statistik Deskriptif Variabel
+
+| Variabel | N | Mean / Median | SD / IQR | Min | Max | Catatan |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| ... | ... | ... | ... | ... | ... | ... |
+
+## 5. Hasil Uji Hipotesis (Statistika Inferensial `M05`)
+
+| Kode Hipotesis | Uji Statistik | Nilai Statistik Uji | *p-value* / Sig. | *Effect Size* / R² (jika ada) | Keputusan ($H_0$ Ditolak / Gagal Ditolak) | Ringkasan Makna |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| `H1` | ... | ... | ... | ... | ... | ... |

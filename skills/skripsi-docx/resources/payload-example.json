@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "nama": "Raka Pratama",
+    "nim": "235150407111005",
+    "prodi": "Program Studi Sistem Informasi",
+    "jurusan": "Jurusan Sistem Informasi",
+    "konsentrasi": "Non Konsentrasi",
+    "bidang_skripsi": "Manajemen Data dan Informasi (MDI)",
+    "jenis_penelitian": "Non-implementatif",
+    "tipe_penelitian": "Analitik (Kuantitatif)",
+    "asal_judul": "Usulan Sendiri",
+    "judul": "Pengaruh Kualitas Data dan Adopsi Dasbor BI terhadap Kecepatan Pengambilan Keputusan Manajerial",
+    "judul_en": "The Effect of Data Quality and BI Dashboard Adoption on Managerial Decision-Making Speed",
+    "gelar": "Sarjana Komputer",
+    "tahun": "2026",
+    "tanggal_dokumen": "Malang, 7 Desember 2026",
+    "tanggal_lulus": "20 Desember 2026",
+    "halaman_persetujuan_atau_pengesahan": "persetujuan",
+    "email": "nama@student.ub.ac.id",
+    "pembimbing_1": "Dr. Pembimbing Satu, S.Kom., M.Kom.",
+    "nip_nik_1": "198001012005011001",
+    "pembimbing_2": "Pembimbing Dua, S.T., M.T.",
+    "nip_nik_2": "-",
+    "ketua_jurusan": "Ketua Jurusan, S.Kom., M.Kom., Ph.D.",
+    "nip_ketua_jurusan": "197501012000011001"
+  },
+  "praproposal": {
+    "latar_belakang": "Ringkasan padat LB01-LB03 maksimal 500 kata beserta sitasi Harvard-Anglia.",
+    "landasan_kepustakaan": "Ringkasan padat LR03 dan LR05 maksimal 250 kata.",
+    "rumusan_masalah": [
+      "Sejauh manakah kualitas data memengaruhi kecepatan pengambilan keputusan manajerial?"
+    ],
+    "metode": "Ringkasan padat M01-M05 maksimal 250 kata.",
+    "gambar_metode": "",
+    "diagram_metode": {
+      "kind": "flowchart",
+      "direction": "LR",
+      "steps": [
+        {"id": "S1", "label": "Identifikasi Variabel (M01)"},
+        {"id": "S2", "label": "Uji Instrumen (M03)"},
+        {"id": "S3", "label": "Survei & Sampel (M04)"},
+        {"id": "S4", "label": "Uji Hipotesis (M05)"}
+      ]
+    }
+  },
+  "prakata": [
+    "Puji syukur ke hadirat Tuhan Yang Maha Esa atas terselesaikannya skripsi ini.",
+    "Penulis menyampaikan terima kasih kepada Pembimbing I, Pembimbing II, dan seluruh pihak yang membantu."
+  ],
+  "abstrak_id": "Ringkasan 200-300 kata tanpa sitasi, gambar, atau rumus.",
+  "kata_kunci_id": ["kualitas data", "business intelligence", "pengambilan keputusan"],
+  "abstrak_en": "200-300 word English abstract without citations, figures, or equations.",
+  "kata_kunci_en": ["data quality", "business intelligence", "decision making"],
+  "sistematika_pembahasan": [
+    "Bab 1 Pendahuluan memuat latar belakang, rumusan masalah, tujuan, manfaat, dan sistematika pembahasan."
+  ],
+  "rdmc": {
+    "lb01": "Paragraf pengantar konteks.",
+    "lb02": "Paragraf ruang lingkup dan fenomena.",
+    "lb03": "Paragraf masalah terukur, bukti, dan urgensi non-belum-diteliti.",
+    "lb04": "Paragraf atau daftar rumusan masalah kuantitatif.",
+    "lb05": "Paragraf tujuan pengukuran dan analisis inferensial.",
+    "lb06": "Paragraf manfaat spesifik bagi pembaca.",
+    "klb": "Kompilasi utuh LB01-LB06.",
+    "lr01": "Pengantar tinjauan pustaka.",
+    "lr02": "Sejarah dan sintesis penelitian terdahulu.",
+    "lr03": "Dasar teori variabel dan alasan hubungan antarvariabel.",
+    "lr04": "Urgensi penelitian di ruang lingkup lebih luas.",
+    "lr05": "Research gap spesifik variabel dan hipotesis.",
+    "lr06": "Kesimpulan review yang mengikat gap ke rumusan masalah.",
+    "klr": "Kompilasi utuh LR01-LR06.",
+    "m01": "Definisi operasional IV, DV, dan kategori skor.",
+    "m02": "Model penelitian dan pernyataan H0/Ha.",
+    "m02_diagram": {
+      "kind": "hypothesis_model",
+      "iv": ["Kualitas Data (X1)", "Adopsi Dasbor BI (X2)"],
+      "dv": ["Kecepatan Keputusan Manajerial (Y)"],
+      "hypotheses": [
+        {"from": "Kualitas Data (X1)", "to": "Kecepatan Keputusan Manajerial (Y)", "label": "H1"},
+        {"from": "Adopsi Dasbor BI (X2)", "to": "Kecepatan Keputusan Manajerial (Y)", "label": "H2"}
+      ]
+    },
+    "m03": "Pemetaan instrumen dan uji validitas/reliabilitas.",
+    "m04": "Sampling, prosedur repeatable, dan confounding variables.",
+    "m05": "Praproses, uji kenormalan, dan uji statistika inferensial.",
+    "checklist": {
+      "CLB01-01": {"ok": true, "evidence": "Kalimat pendukung dari LB01."}
+    }
+  },
+  "bab2_sections": [],
+  "bab3_sections": [],
+  "bab4_sections": [],
+  "bab5_sections": [],
+  "kesimpulan": [],
+  "saran": [],
+  "referensi": [
+    "Alif, A., 2013. *Komputasi cerdas untuk pemula*. Malang: ABC Press."
+  ],
+  "lampiran": []
+}

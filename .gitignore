@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+Thumbs.db
+
+# Ignore PDF, RDMC, dan template .docx di folder root ini saja
+# (Template bundelan di skills/skripsi-docx/resources/templates/ tetap ter-track di Git)
+/*.pdf
+/*.docx
+/*.odt

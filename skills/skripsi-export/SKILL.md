@@ -1,0 +1,50 @@
+---
+name: skripsi-export
+description: >-
+  Converts a completed RDMC research design (KLB, KLR, M01-M05, RF) into a structured
+  FILKOM UB S1 thesis/proposal chapter outline or draft (Bab 1-3 plus Bab Hasil,
+  Pembahasan, and Penutup, excluding Jadwal Penelitian). Use when the user invokes
+  /skripsi-export or asks to turn their RDMC canvas into thesis chapters.
+---
+
+# Skripsi RDMC-to-Chapters Exporter (`/skripsi-export`)
+
+Use this skill **after** the user's RDMC sections (`KLB`, `KLR`, `M01`–`M05`, `RF`) are complete to transform them into a compliant **FILKOM UB Nonimplementatif-Analitik** thesis/proposal chapter structure—strictly **without** adding *Jadwal Penelitian* or relaxing RDMC rules.
+
+## Reference Sources
+
+Read before generating chapters or outlines:
+- [canvas-rubric.md](../research-design-canvas/references/canvas-rubric.md)
+- Section 5 in [filkom-companion.md](../research-design-canvas/references/filkom-companion.md)
+
+## Conversion Workflow
+
+1. **Pre-Export Integrity Check:**
+   - Read `profil-mahasiswa.md`, `kontrak-riset.md`, `saran-dosen.md`, `bank-referensi.md`, and `log-data-hasil.md` if present in the workspace (output to `naskah/bab-01`..`bab-06` and `naskah/bagian-awal.md` when workspace files are initialized).
+   - Verify `LB01`–`LB06`, `LR01`–`LR06`, `M01`–`M05`, and `RF` are consistent (identical variable names/counts, Harvard-Anglia citations, no RDMC red flags). If critical gaps exist, warn the user before exporting.
+2. **Map to Bab 1: Pendahuluan (Urutan & Posisi mengikuti RDMC):**
+   - `1.1 Latar Belakang`: Synthesize `LB01` + `LB02` (ruang lingkup/batasan objek-variabel-setting) + `LB03` into inverted-pyramid prose leading logically to the research questions. *(Do not add a separate `Batasan Masalah` subbab; keep tool/editor details in Bab 3.)*
+   - `1.2 Rumusan Masalah`: Copy exact RDMC-compliant `LB04` questions (`CLB04-01`).
+   - `1.3 Tujuan`: Map `LB05` (`CLB05-01`) cleanly.
+   - `1.4 Manfaat`: Map `LB06` (`CLB06-01`, `CLB06-02`) strictly without circular knowledge claims.
+   - `1.5 Sistematika Pembahasan`: Write concise chapter-by-chapter overview.
+   - *(Tip: After exporting markdown chapters, use `/skripsi-docx` to generate official `.docx` files for `praproposal`, `proposal`, `skripsi`, or `rdmc`.)*
+3. **Map to Bab 2: Landasan Kepustakaan:**
+   - Reorganize `KLR` (`LR01`–`LR06`) into thematic subsections (prior research synthesis proving gap + theoretical framework defining variables and why relationships are hypothesized).
+   - Ensure no subsection has only a single sentence or single paragraph.
+4. **Map to Bab 3: Metodologi Penelitian (No Schedule):**
+   - Structure `M01`–`M05` plus FILKOM Nonimplementatif-Analitik additions: research type, operational variables & score types, hypothesis model & $H_0$/$H_a$, instruments & validity/reliability, sampling & repeatable data collection + confounding variables, preprocessing + normality/assumption checks + inferential statistical tests.
+   - Ensure Bab 3 describes *how* and *why* the research is conducted—never actual collected results.
+   - **Do NOT include Jadwal Penelitian.**
+5. **Prepare Bab 4–Penutup Structure (If requested for full thesis):**
+   - **Bab 4 Hasil & Bab 5 Pembahasan** (or combined `Bab 4 Hasil dan Pembahasan` with separated subsections): ground all numbers strictly in `log-data-hasil.md` (processed data tables/charts, not raw dumps), separated from critical interpretation linking back to Bab 2 theory/prior studies and hypotheses.
+   - **Bab Penutup (`Kesimpulan` & `Saran` separated):** `Kesimpulan` directly answers `1.2 Rumusan Masalah` without introducing new information; `Saran` covers concrete method/instrument/sample extensions.
+   - **Daftar Referensi:** Alphabetical Harvard-Anglia list (`RF`) containing **only** entries marked `DIGUNAKAN` in `bank-referensi.md`.
+
+## Verification
+
+Confirm that:
+- Zero RDMC rules were weakened during chapter conversion (e.g., `1.2 Rumusan Masalah` and `1.5 Manfaat` stay RDMC-compliant).
+- No *Jadwal Penelitian* section was added.
+- Heading capitalization, `Tabel X.Y`/`Gambar X.Y` placeholders, and Harvard-Anglia citations are clean.
+- When exporting an initialized workspace stage (`naskah/bab-01`..`bab-06`), generate/update the matching **`audit-tahap/tahap-XX-*.md`** RDMC comparison file (baris & kutipan bukti) and stop at the **User Approval Gate** before starting the next stage.
