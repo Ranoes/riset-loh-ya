@@ -26,6 +26,7 @@
 - **`bank-referensi.md`** — Matriks sintesis literatur, status pakai (`DIGUNAKAN` / `TIDAK DIGUNAKAN`), status unduh (`SUDAH DIUNDUH` / `BELUM DIUNDUH`), dan master `Daftar Referensi`.
 - **`log-data-hasil.md`** — Fakta angka nyata hasil Tahap 5 (validitas, reliabilitas, normalitas, deskriptif, uji hipotesis). Jangan mengarang angka di Bab 4–6 atau Abstrak.
 - **`naskah/`** — Draf terpisah per bab (`bagian-awal.md`, `bab-01` s.d. `bab-06`).
+- **`skripsi-latex/`** *(bila tersedia di workspace)* — Proyek LaTeX FILKOM UB (`skripsi-filkom.cls`, `template.tex`, `abstrak.tex`, `abstract.tex`, `prakata.tex`, `babs/1-pendahuluan.tex` s.d. `6-penutup.tex`, `babs/images/`, `referensi.bib`, `lampiran.tex`) yang dikendalikan penuh lewat skill `/skripsi-latex`.
 - **`audit-tahap/`** — Laporan perbandingan per tahap vs RDMC (tabel `Kode RDMC | Baris Naskah | Kutipan Bukti | Status`) untuk setiap tahap yang selesai (`tahap-01-topik.md` s.d. `tahap-10-plagiasi-docx.md`).
 - **`referensi/`** — Folder PDF/artikel asli hasil unduhan otomatis maupun manual.
 - **`data/`** — Dataset penelitian (`data/mentah/` untuk data asli tak diubah & `data/terolah/` untuk data bersih siap uji).

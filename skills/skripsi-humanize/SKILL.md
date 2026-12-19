@@ -30,7 +30,8 @@ When rewriting the user's text, actively eliminate these common AI-isms:
 
 - **RDMC Integrity:** Never reintroduce prohibited RDMC phrasing (do not change quantitative `LB04` questions into qualitative *"Bagaimana..."*, do not turn `LB06` benefits into *"menambah pengetahuan"*, and do not add textbook tutorials to `LR`).
 - **Exact Identifiers & Data:** Keep all variable names (`kontrak-riset.md`), statistical results (`log-data-hasil.md`), and Harvard-Anglia citations 100% unchanged.
-- **FILKOM KBBI Standards:** Maintain separated prepositions (`di atas`, `ke dalam`), italicized non-product foreign terms (*software engineering* vs `Android`), standard KBBI words (`tampak`, `algoritme`, `analisis`), and explicit `Tabel X.Y`/`Gambar X.Y` references.
+- **FILKOM KBBI Standards:** Maintain separated prepositions (`di atas`, `ke dalam`), italicized non-product foreign terms (*software engineering* vs `Android`; use `\textit{...}` in `.tex` files), standard KBBI words (`tampak`, `algoritme`, `analisis`), and explicit `Tabel X.Y`/`Gambar X.Y` (or `Tabel~\ref{...}`/`Gambar~\ref{...}`) references.
+- **LaTeX Preservation (`skripsi-latex/`):** When humanizing `.tex` drafts directly, preserve every LaTeX command, environment, `\citep`/`\citet`, `\label`/`\ref`, math block, and the `skripsi-filkom.cls` 3-level heading limit (no `\subsubsection`).
 - **Honest Scope:** Remind the user (when relevant) that humanizing improves natural readability, while no automated rewrite guarantees passing third-party AI detectors—a quick personal read-through in their own voice is still recommended.
 
 ## Output Format

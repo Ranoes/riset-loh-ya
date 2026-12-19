@@ -30,6 +30,7 @@ Standalone focused skills sharing these references can also be invoked directly 
 - `skripsi-paraphrase` ([SKILL.md](../skripsi-paraphrase/SKILL.md)) — Deep idea-level paraphrasing & synthesis with Harvard-Anglia citations (<25% similarity).
 - `skripsi-export` ([SKILL.md](../skripsi-export/SKILL.md)) — RDMC-to-thesis chapters conversion (Bab 1–6, no schedule).
 - `skripsi-docx` ([SKILL.md](../skripsi-docx/SKILL.md)) — Generate `.docx` files from official templates (`praproposal` SA2-01A, `proposal` v3.0, `skripsi` v3.0, `rdmc` v2) synced with RDMC + Harvard-Anglia.
+- `skripsi-latex` ([SKILL.md](../skripsi-latex/SKILL.md)) — Full control over the FILKOM UB `skripsi-latex` project (`template.tex`, front matter, `babs/1..6*.tex`, `referensi.bib`, `babs/images/`, audit, and `pdflatex`+`bibtex` build).
 - `skripsi-help` ([SKILL.md](../skripsi-help/SKILL.md)) — One-shot quick reference for commands, codes, and red flags.
 
 ## Persistent Context & `Scientific Literature` Plugin Integration

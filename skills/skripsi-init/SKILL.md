@@ -46,11 +46,13 @@ All templates live in `./resources/`:
    - `data/terolah/README.md` — stores cleaned/scored datasets ready for analysis.
    - `analisis/README.md` — stores Python/R/SPSS/JASP scripts, calculation outputs, and `gambar/` charts (`Gambar 4.x`) for Bab 4.
    - `audit-tahap/README.md` — stores per-stage RDMC comparison reports (`tahap-01-topik.md` s.d. `tahap-10-plagiasi-docx.md`) mapping exact draft lines (`Lxx–Lyy`) + verbatim evidence quotes before the user approval gate.
-5. **Plugin Readiness Check (`Scientific Literature`):**
+5. **LaTeX Project Detection (`skripsi-latex/`):**
+   - Check if `skripsi-latex/template.tex` (or `template.tex` + `skripsi-filkom.cls` in CWD) exists. If present, note it in `AGENTS.md` and inform the user they can sync metadata, chapters, `referensi.bib`, diagrams, and PDF builds anytime via `/skripsi-latex`.
+6. **Plugin Readiness Check (`Scientific Literature`):**
    - Check if `literature-search-openalex`, `paper-finder`, and `citation-checker` are available in the active environment.
    - If **present**: confirm `Scientific Literature` is active and ready to search/download Open Access papers directly into `referensi/`.
    - If **missing**: call `search_marketplace` for `antigravity-plugins-official/plugin/scientific-literature` and prompt the user with `<plugin-card>` to add it (fallback to `search_web` if declined).
-6. **Prompt User for Biodata & Rekap Studi (Mandatory Final Prompt if Incomplete):**
+7. **Prompt User for Biodata & Rekap Studi (Mandatory Final Prompt if Incomplete):**
    - Ask the user to:
      1. Complete their biodata (`Nama`, `NIM`, `Prodi`, dll.) directly in `profil-mahasiswa.md` **or** reply with those details in chat.
      2. Share their **Rekap Studi** (PDF or pasted text) so the agent can populate `matakuliah.md` (**strictly course names only**, plus `W`/`P` if available—no grades or GPA).

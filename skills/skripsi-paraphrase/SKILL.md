@@ -33,8 +33,9 @@ Read as needed before paraphrasing:
 3. **Attach Verified Harvard-Anglia Citations:**
    - Format in-text citations properly: `(Alif, 2013)`, `(Rumbaugh, Jacobson, & Booch, 2005)`, `(Berndtsson, et al., 2008)`, chronological order for multiple sources `(John, 2012; Ali, 2013)`, or secondary citation `(Hardiman, 1999 disitasi dalam Alfian, 2004, p.25)`.
    - Never fabricate author names, years, page numbers, or DOIs. If the source metadata is missing, insert `[CITATION NEEDED]` and ask the user.
-4. **Preserve KBBI & RDMC Compliance:**
-   - Apply `di/ke/dari` separation, *italic* foreign non-product terms, standard KBBI vocabulary (`algoritme`, `analisis`, `tampak`), and avoid hyperbole.
+4. **Preserve KBBI, RDMC & LaTeX Compliance:**
+   - Apply `di/ke/dari` separation, *italic* (`\textit{...}` in `.tex`) foreign non-product terms, standard KBBI vocabulary (`algoritme`, `analisis`, `tampak`), and avoid hyperbole.
+   - When paraphrasing directly for `skripsi-latex/*.tex`, output citations as `\citep{key}` / `\citet{key}` / `\citep[p.~XX]{key}` matching `referensi.bib` and preserve surrounding LaTeX commands/environments.
 
 ## Output Format
 
