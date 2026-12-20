@@ -57,4 +57,4 @@ Setiap tahap **wajib** ditutup dengan 2 gerbang berikut sebelum melanjutkan ke t
   - [ ] Sinkronisasi 1-ke-1 sitasi & Daftar Referensi (`RF` Harvard-Anglia)
   - [ ] Audit bahasa KBBI, ilustrasi (`Tabel/Gambar X.Y`), & tata letak
   - [ ] Simpan `audit-tahap/tahap-09-finalisasi.md` & **Gate ACC User**
-- [ ] **Tahap 10: Uji Plagiasi & Cetak `.docx`** (`< 25%` rata-rata tiap bab, `SB2-08`, `/skripsi-docx`) + simpan `audit-tahap/tahap-10-plagiasi-docx.md` & **Gate ACC User**
+- [ ] **Tahap 10: Uji Plagiasi & Cetak `.docx` / Kompilasi LaTeX PDF** (`< 25%` rata-rata tiap bab, `SB2-08`, `/skripsi-docx` atau `/skripsi-latex`) + simpan `audit-tahap/tahap-10-plagiasi-docx.md` & **Gate ACC User**

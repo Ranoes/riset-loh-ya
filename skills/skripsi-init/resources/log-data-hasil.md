@@ -32,3 +32,15 @@ Catat **hanya angka dan fakta terukur** hasil pengolahan data Anda di sini agar 
 | Kode Hipotesis | Uji Statistik | Nilai Statistik Uji | *p-value* / Sig. | *Effect Size* / R² (jika ada) | Keputusan ($H_0$ Ditolak / Gagal Ditolak) | Ringkasan Makna |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | `H1` | ... | ... | ... | ... | ... | ... |
+
+## 6. Visualisasi Wajib Sesuai Jenis Uji (Untuk Bab 4 & `babs/images/`)
+- **Jenis Uji Utama:** [Uji Beda -> **Boxplot** perbandingan kelompok | Uji Korelasi -> **Correlation Map** | Uji Pengaruh -> **Plot Model Linear/Regresi**]
+- **Daftar File Grafik (`analisis/gambar/` atau `skripsi-latex/babs/images/`):**
+  - `Gambar 4.1`: `[nama_file.png]` — [Keterangan singkat apa yang tampak pada grafik]
+
+## 7. Fakta & Catatan Observasi Saat Eksperimen / Pengambilan Data (Bahan Baku Bab 5 Pembahasan)
+> **Aturan Wajib Dosen:** Penjelasan *"mengapa"* hasil analisis terjadi di Bab 5 **harus bertumpu pada data & fakta observasi nyata di bawah ini** (ditambah kaitan literatur Bab 2), **bukan opini pribadi peneliti**, dan **dilarang penjelasan sirkular** (sekadar mengulang bahwa hasilnya demikian karena nilai uji statistik mengatakan demikian).
+
+- **Fakta Observasi 1 (terkait RM1 / H1):** [...]
+- **Fakta Observasi 2 (terkait anomali/distribusi/outlier/perilaku subjek saat eksperimen):** [...]
+- **Fakta Konteks/Lingkungan Pengambilan Data:** [...]

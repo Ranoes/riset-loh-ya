@@ -26,6 +26,7 @@ When invoked, output a **one-shot, clear, scannable quick reference** in Indones
 | `/skripsi-paraphrase` | Bab 2, Bab 5, & turunkan similarity | Parafrase struktural berbasis ide inti + sintesis dengan sitasi **Harvard-Anglia** (bukan tukar sinonim) agar `<25%`. |
 | `/skripsi-export` | Konversi ke Bab 1–6 | Mengubah `KLB`, `KLR`, `M01`–`M05`, `RF`, & `log-data-hasil.md` menjadi struktur Bab Skripsi FILKOM (tanpa Jadwal Penelitian). |
 | `/skripsi-docx` | Cetak dokumen Word `.docx` | Membangkitkan file `.docx` resmi dari 4 template workspace (`praproposal`, `proposal`, `skripsi`, `rdmc`) dengan struktur Bab 1–3 RDMC & sitasi Harvard-Anglia. |
+| `/skripsi-latex` | Kontrol penuh `skripsi-latex` | Mengelola `template.tex` (metadata & mode proposal/skripsi), `abstrak.tex`/`abstract.tex`/`prakata.tex`, sinkronisasi `babs/*.tex`, `referensi.bib`, diagram `babs/images/`, audit, & kompilasi PDF. |
 | `/skripsi-help` | Lupa kode / bingung mulai | Menampilkan panduan cepat ini. |
 
 ### 2. File Memori Persisten, `audit-tahap/`, & Integrasi `Scientific Literature`

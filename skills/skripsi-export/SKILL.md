@@ -28,7 +28,7 @@ Read before generating chapters or outlines:
    - `1.3 Tujuan`: Map `LB05` (`CLB05-01`) cleanly.
    - `1.4 Manfaat`: Map `LB06` (`CLB06-01`, `CLB06-02`) strictly without circular knowledge claims.
    - `1.5 Sistematika Pembahasan`: Write concise chapter-by-chapter overview.
-   - *(Tip: After exporting markdown chapters, use `/skripsi-docx` to generate official `.docx` files for `praproposal`, `proposal`, `skripsi`, or `rdmc`.)*
+   - *(Tip: After exporting markdown chapters, use `/skripsi-latex` to sync into `skripsi-latex/babs/*.tex` and compile PDF, or `/skripsi-docx` to generate official `.docx` files for `praproposal`, `proposal`, `skripsi`, or `rdmc`.)*
 3. **Map to Bab 2: Landasan Kepustakaan:**
    - Reorganize `KLR` (`LR01`–`LR06`) into thematic subsections (prior research synthesis proving gap + theoretical framework defining variables and why relationships are hypothesized).
    - Ensure no subsection has only a single sentence or single paragraph.
@@ -37,9 +37,16 @@ Read before generating chapters or outlines:
    - Ensure Bab 3 describes *how* and *why* the research is conducted—never actual collected results.
    - **Do NOT include Jadwal Penelitian.**
 5. **Prepare Bab 4–Penutup Structure (If requested for full thesis):**
-   - **Bab 4 Hasil & Bab 5 Pembahasan** (or combined `Bab 4 Hasil dan Pembahasan` with separated subsections): ground all numbers strictly in `log-data-hasil.md` (processed data tables/charts, not raw dumps), separated from critical interpretation linking back to Bab 2 theory/prior studies and hypotheses.
+   - **Bab 4 Hasil:** Ground all numbers strictly in `log-data-hasil.md` (or attached data & Q&A PDF) and include:
+     1. Complete descriptive statistics table of collected data (processed tables, not raw dumps).
+     2. Data analysis answering each research question (assumption/normality tests + inferential tests per `M05`).
+     3. Interpretation of analysis results directly answering the research questions.
+     4. Mandatory statistical plot matched to test type: **boxplot** comparing groups (for *uji beda*), **correlation map** (for *uji korelasi*), or **linear/regression model plot** (for *uji pengaruh*).
+   - **Bab 5 Pembahasan:** Explain **why** the results in (2) and (3) occurred strictly from **empirical data and field/experiment observation facts** (triangulated with Bab 2 literature)—**never** personal researcher opinion and **never** circular reasoning (restating that the result occurred simply because the statistical test said so).
    - **Bab Penutup (`Kesimpulan` & `Saran` separated):** `Kesimpulan` directly answers `1.2 Rumusan Masalah` without introducing new information; `Saran` covers concrete method/instrument/sample extensions.
    - **Daftar Referensi:** Alphabetical Harvard-Anglia list (`RF`) containing **only** entries marked `DIGUNAKAN` in `bank-referensi.md`.
+6. **Optional Direct Sync to `skripsi-latex/`:**
+   - If `skripsi-latex/` exists in the workspace (or the user asks to write directly to LaTeX), invoke `/skripsi-latex` (`latex_tool.py sync-chapter` / `sync-all` or direct `.tex` edits) to populate `babs/1-pendahuluan.tex`..`6-penutup.tex`, `abstrak.tex`/`abstract.tex`, and `referensi.bib` while keeping `babs/1-pendahuluan.tex`'s Arabic page numbering header intact and avoiding `\subsubsection`.
 
 ## Verification
 

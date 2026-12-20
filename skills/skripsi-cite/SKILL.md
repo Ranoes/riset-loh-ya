@@ -30,12 +30,13 @@ Read the exact citation rules and templates before editing or checking:
    - Sort **alphabetically** by first author's last name, then publication year (`a`, `b` suffixes for same author + same year).
    - Apply Indonesian keywords (`dan`/`&`, `Dalam:`, `Tersedia melalui:`, `Tersedia di:`, `[Diakses ...]`, `[online]`, `[e-journal]`, `[e-book]`).
 3. **1-to-1 Synchronization, Download Tracking & Integrity Check (`bank-referensi.md` & `referensi/`):**
-   - Scan manuscript files (e.g., `naskah/*.md` or user-supplied text) and local files in `referensi/`, then update `bank-referensi.md`:
+   - Scan manuscript files (e.g., `naskah/*.md`, `skripsi-latex/babs/*.tex`, or user-supplied text) and local files in `referensi/`, then update `bank-referensi.md`:
      - **Status Pakai:** Mark cited works as `DIGUNAKAN` (with exact chapter/section locations, e.g., `Bab 1, Bab 2 (LR02)`) and uncited/archived works as `TIDAK DIGUNAKAN`. **Only `DIGUNAKAN` entries may appear in the final `Daftar Referensi (RF)`.**
      - **Status Unduh:** Mark works with a local PDF/text in `referensi/` as `SUDAH DIUNDUH` (record path), and missing works as `BELUM DIUNDUH` (record DOI/OpenAlex/URL, or `Perlu Unduh Manual` if behind a paywall/CAPTCHA).
    - Report any in-text citation missing from `RF` and any `RF` entry with `Status Pakai = TIDAK DIGUNAKAN`.
    - Report any factual/evaluative statement lacking a citation as `[CITATION NEEDED]`.
    - **Never fabricate citations, DOIs, URLs, years, or page numbers.** Ask the user for missing bibliographic metadata.
+   - **LaTeX (`skripsi-latex/referensi.bib`) Synchronization:** When `skripsi-latex/referensi.bib` is present in the workspace, also keep `.tex` citations (`\citep{key}`, `\citet{key}`, `\citep[p.~XX]{key}`, `\citealt{key}`) and `referensi.bib` 1-to-1 with `DIGUNAKAN` entries in `bank-referensi.md` (use `skripsi-latex/scripts/latex_tool.py bib sync-check --bank bank-referensi.md`, and remove template samples `Bloggs1950` / `anggariawan:2014` once real entries are added).
 4. **`Scientific Literature` Plugin Integration (Download & Fact-Check):**
    - Check if `paper-finder`, `citation-checker`, `citation-check-viewer`, and `literature-search-openalex` are available.
    - **If installed:**

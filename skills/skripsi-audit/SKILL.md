@@ -9,7 +9,7 @@ description: >-
 
 # Skripsi RDMC Audit (`/skripsi-audit`)
 
-Use this skill to perform a rigorous diagnostic audit on a user's thesis stage/draft (`naskah/bab-01`..`bab-06`, canvas worksheet, or `kontrak-riset.md`) against RDMC and complementary FILKOM checks—and, when operating inside a thesis workspace stage, generate the **per-stage RDMC comparison file (`audit-tahap/tahap-XX-*.md`)** for the mandatory user approval gate. Do not overwrite draft prose files unless explicitly asked.
+Use this skill to perform a rigorous diagnostic audit on a user's thesis stage/draft (`naskah/bab-01`..`bab-06`, `skripsi-latex/babs/*.tex`, canvas worksheet, or `kontrak-riset.md`) against RDMC and complementary FILKOM checks—and, when operating inside a thesis workspace stage, generate the **per-stage RDMC comparison file (`audit-tahap/tahap-XX-*.md`)** for the mandatory user approval gate. Do not overwrite draft prose files unless explicitly asked.
 
 ## Reference Sources
 
@@ -21,7 +21,7 @@ Always read before auditing:
 ## Audit Procedure
 
 1. **Identify Scope & Load Workspace State:**
-   - Determine which sections are present (`LB01`–`LB06`, `KLB`, `LR01`–`LR06`, `KLR`, `M01`–`M05`, `RF`, or `naskah/bab-01`..`bab-06`) and note any missing sections.
+   - Determine which sections are present (`LB01`–`LB06`, `KLB`, `LR01`–`LR06`, `KLR`, `M01`–`M05`, `RF`, `naskah/bab-01`..`bab-06`, or `skripsi-latex/babs/*.tex`) and note any missing sections. When auditing LaTeX files, also run `/skripsi-latex`'s `latex_tool.py audit` to catch broken `\citep`/`\ref` keys, `\subsubsection` class breaks, or leftover template placeholders.
    - If present in the workspace, read `kontrak-riset.md`, `saran-dosen.md`, `bank-referensi.md`, and `log-data-hasil.md` to catch contradictions with locked variables, lecturer decisions, reference statuses (`TIDAK DIGUNAKAN` / `BELUM DIUNDUH`), or recorded statistical results.
 2. **Check RDMC Red Flags First:**
    - `LB02`/`LB03`: Scope leaks; urgency justified by *"belum diteliti"*; mismatch between number of problems and number of evidence items (`CLB03-03`).
@@ -30,9 +30,10 @@ Always read before auditing:
    - `LR01`–`LR06`: Hyperbole/vague claims; uncited factual or evaluative claims; textbook definition/formula copying; tool tutorials; unintegrated paper lists without gap synthesis.
    - `M01`–`M05`: Missing score types (`Single-item`, `Summed`, `Net/difference`); variables/links missing from hypothesis model or $H_0$/$H_a$; non-repeatable data collection or missing confounding variables (`M04-02`); *"analisis kebutuhan"* mistakenly placed in `M05`; hypotheses not mapped to inferential statistical tests (`M05-01`).
    - Cross-check variable names and counts across `LB04`, `LB05`, `LR03`, and `M01`–`M05`.
-3. **Apply Additive FILKOM Checks (Non-Overriding):**
+3. **Apply Additive FILKOM & Bab 4–5 Advisor Checks (Non-Overriding):**
    - Verify sampling strategy/size justification (`M04`), instrument validity/reliability (`M03`), and preprocessing/normality testing (`M05`) where applicable.
    - Flag any field-specific shortfall from [filkom-companion.md](../research-design-canvas/references/filkom-companion.md) (no schedule checks).
+   - **When auditing Bab 4–5 (Full Thesis):** Verify all 5 mandatory empirical items: (1) complete descriptive statistics table, (2) inferential analysis answering research questions, (3) clear interpretation answering research questions, (4) test-matched plot (**boxplot** for *uji beda*, **correlation map** for *uji korelasi*, **linear/regression plot** for *uji pengaruh*), and (5) **Bab 5 non-circular causal explanation** grounded in **experiment/data-collection observation facts** (flag personal researcher opinion without evidence and flag circular restatements of test statistics!).
    - If the user wants claim-level fact-checking against downloaded PDFs in `referensi/`, use `citation-checker` + `citation-check-viewer` if installed (or prompt `Scientific Literature` via `search_marketplace` if missing).
 4. **Produce Structured Report & Save Per-Stage Trace File (`audit-tahap/`):**
    - Summary verdict (`LOLOS AUDIT RDMC` / `PERLU REVISI` / `MAJOR LOGIC BREAK`).

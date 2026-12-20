@@ -34,6 +34,8 @@ Read sections 3 and 4 before auditing or editing:
    - Remind layout specs when asked: A4 HVS 70 mg, margin 4-3-3-3 cm, Calibri (16/14/12 pt), single spacing, no widow/orphan, bottom-center page numbers.
 4. **Anti-Plagiarism & Paraphrase Check (`3.6.5`, `7.1`):**
    - Flag passages that look copied verbatim from sources or textbook definitions, and rewrite via genuine paraphrasing with proper Harvard-Anglia citation to keep similarity `< 25%`.
+5. **LaTeX Preservation (`skripsi-latex/`):**
+   - When polishing `.tex` files (`abstrak.tex`, `abstract.tex`, `prakata.tex`, `babs/*.tex`), use `\textit{...}` for foreign terms, `Tabel~\ref{tab:...}` / `Gambar~\ref{fig:...}` / `Persamaan~\ref{eq:...}` for explicit references, and strictly preserve all LaTeX commands (`\chapter`, `\section`, `\subsection`, `\citep`, `\citet`, `\label`, math `$...$`, and `babs/1-pendahuluan.tex`'s `\pagenumbering{arabic}` header). Never introduce `\subsubsection`.
 
 ## Output Format
 
