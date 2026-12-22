@@ -65,7 +65,8 @@ Distinguish two data layers before locking the topic: **Preliminary Evidence (`L
    - Ensure the topic fits **Nonimplementatif-Analitik (Kuantitatif)** (or clearly flag if the user's idea is actually Implementatif/SDLC or qualitative, explaining why RDMC does not apply).
    - Search **5–10 recent baseline studies** (last 5 years) to verify novelty (no *perulangan mutlak*: differs in method, data, or testing mechanism) and locate candidate validated instruments:
      - If `literature-search-openalex` / `literature-search-arxiv` are available, use them to locate real baseline studies (and optionally download PDFs into `referensi/` via `paper-finder`, logging them in `bank-referensi.md` with `TIDAK DIGUNAKAN` + `SUDAH DIUNDUH`/`BELUM DIUNDUH`).
-     - If `Scientific Literature` is not installed, prompt the user via `search_marketplace` for `antigravity-plugins-official/plugin/scientific-literature` (or fallback to `search_web`).
+     - If `Scientific Literature` is not installed (Antigravity), prompt the user via `search_marketplace` for `antigravity-plugins-official/plugin/scientific-literature` (or fallback to web search).
+     - On **Claude Code** or **OpenAI Codex CLI**, skip `search_marketplace` and search recent baseline studies directly using built-in web search or OpenAlex/CrossRef/arXiv APIs.
    - Check FILKOM **kelayakan & kecukupan**:
      - Supported by at least 1 relevant elective course.
      - Meets field-specific minimums (e.g., `PSI` >= 3 variables + instrument validity/reliability; `MDI` 5-year-recent variables + multi-level user sample + normality test).

@@ -1,0 +1,11 @@
+{
+  "name": "riset-loh-ya",
+  "displayName": "Riset Loh Ya — Skripsi RDMC × FILKOM",
+  "version": "1.0.0",
+  "description": "Paket skill penulisan skripsi & riset kuantitatif S1 terintegrasi Research Design Model Canvas (RDMC), gate persetujuan per tahap, audit baris & bukti, sitasi Harvard-Anglia, kontrol penuh LaTeX, instrumen survei, grafik konsisten 300 DPI, dan generator .docx.",
+  "author": {
+    "name": "Ranoes"
+  },
+  "repository": "https://github.com/Ranoes/riset-loh-ya",
+  "skills": "./skills"
+}

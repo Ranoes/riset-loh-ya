@@ -20,7 +20,7 @@ Use this skill to fully control the FILKOM UB LaTeX thesis repository (`skripsi-
 - **Class & macro reference (read before editing `.tex` files directly):** [skripsi-filkom-cls.md](./references/skripsi-filkom-cls.md)
 - **All-in-one Python CLI controller (stdlib-only):** [latex_tool.py](./scripts/latex_tool.py)
 
-All CLI commands automatically locate `skripsi-latex/` (from CWD, `./skripsi-latex`, or `../skripsi-latex`), or accept `--latex-dir <path>`.
+All CLI commands automatically locate `skripsi-latex/` (from CWD, `./skripsi-latex`, or `../skripsi-latex`), or accept `--latex-dir <path>`. Resolve `<skill_dir>` to the active `skripsi-latex` directory (Antigravity plugin folder, `${CLAUDE_PLUGIN_ROOT}/skills/skripsi-latex` / `~/.claude/skills/skripsi-latex` in Claude Code, or `~/.codex/skills/skripsi-latex` / `~/.agents/skills/skripsi-latex` in Codex CLI):
 
 ```powershell
 # Inspect current LaTeX project status, metadata, mode, placeholders, and PDF freshness

@@ -1,0 +1,13 @@
+{
+  "name": "riset-loh-ya",
+  "owner": {
+    "name": "Ranoes"
+  },
+  "plugins": [
+    {
+      "name": "riset-loh-ya",
+      "source": "./",
+      "description": "Paket skill penulisan skripsi & riset kuantitatif S1 (RDMC, audit bertahap, Harvard-Anglia, grafik konsisten 300 DPI, survei lapangan, LaTeX, dan generator .docx)."
+    }
+  ]
+}

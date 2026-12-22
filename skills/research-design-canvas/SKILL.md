@@ -41,8 +41,9 @@ Standalone focused skills sharing these references can also be invoked directly 
    - If `checklist-tahap.md`, `saran-dosen.md`, `kontrak-riset.md`, `bank-referensi.md`, or `log-data-hasil.md` exist in the workspace, read relevant files first so locked variables, lecturer decisions, and statistical numbers stay consistent across sessions, and update progress/statuses after completing work.
 2. **Literature Search & Download (`Scientific Literature` Plugin):**
    - Check if `literature-search-openalex`, `literature-search-arxiv`, `paper-finder`, and `paper-processing` are available.
-   - **If available:** use `literature-search-openalex` / `literature-search-arxiv` to search prior studies (`LR`), `paper-finder` to download open-access PDFs into `referensi/`, and `paper-processing` (or `read_file`) to extract synthesis into `bank-referensi.md`.
-   - **If not installed:** call `search_marketplace` for `antigravity-plugins-official/plugin/scientific-literature` and prompt the user with `<plugin-card>` to add it before running literature search/downloads (fallback to `search_web` if the user declines).
+   - **If available:** use `literature-search-openalex` / `literature-search-arxiv` to search prior studies (`LR`), `paper-finder` to download open-access PDFs into `referensi/`, and `paper-processing` (or file-reading tools) to extract synthesis into `bank-referensi.md`.
+   - **If not installed (Antigravity):** call `search_marketplace` for `antigravity-plugins-official/plugin/scientific-literature` and prompt the user with `<plugin-card>` to add it before running literature search/downloads (fallback to web search if the user declines).
+   - **On Claude Code or OpenAI Codex CLI:** skip `search_marketplace` and use built-in web search/fetch or query OpenAlex/CrossRef/arXiv APIs directly via Python/`curl`, downloading open-access PDFs into `referensi/cadangan/` and listing official DOI links when paywalled.
    - Track every reference in `bank-referensi.md` with both usage status (`DIGUNAKAN` / `TIDAK DIGUNAKAN`) and download status (`SUDAH DIUNDUH` / `BELUM DIUNDUH`).
 
 ## Modes of Operation

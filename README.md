@@ -7,6 +7,7 @@
   <img src="https://img.shields.io/badge/Mode-Sendiri%20%26%20Bareng%20Tim-2E75B6?style=for-the-badge" alt="Sendiri & Bareng Tim" />
   <img src="https://img.shields.io/badge/Grafik-Tajam%20%26%20Konsisten-C55A11?style=for-the-badge" alt="Grafik Tajam & Konsisten" />
   <img src="https://img.shields.io/badge/Output-Word%20%26%20PDF%20LaTeX-548235?style=for-the-badge" alt="Word & PDF LaTeX" />
+  <img src="https://img.shields.io/badge/Support-Antigravity%20%7C%20Claude%20Code%20%7C%20Codex-6F42C1?style=for-the-badge" alt="Antigravity Claude Code Codex" />
 </p>
 
 ---
@@ -15,7 +16,7 @@
 >
 > Dari markas **Kekaisaran Rongawi** sampai pos **Sungut Lele**, **Mas Rusdi** dan **Mas Fuad** sudah bulat: zaman sekarang nulis skripsi nggak boleh ngasal lagi. **Mr. Ironi** pasti geleng-geleng lihat penelitian yang ngakunya pakai angka, tapi variabelnya nyomot kuesioner sembarangan dan alasannya cuma *"belum pernah diteliti"*. Sebelum **Mas Amba** turun tangan ngasih revisi bertubi-tubi, **Riset Loh Ya** bakal ngejaga tulisanmu tetap rapi, masuk akal, dan dicek per baris biar pas bimbingan nggak cuma jawab *"hmm, kayaknya udah aman, Pak"*.
 
-**Riset Loh Ya** (`riset-loh-ya`) adalah teman kerja di **Antigravity** buat nemenin kamu nulis riset dan skripsi S1 berbasis angka dari nol sampai siap cetak: mulai dari nyari ide topik tanpa bikin mumet, nyusun bab satu per satu pakai persetujuan dulu sebelum lanjut, nyimpen PDF referensi biar nggak hilang, bikin grafik rapi yang bentuknya nggak berubah-ubah, nyiapin kuesioner buat turun ke lapangan, sampai jadi file **Word (`.docx`)** maupun **PDF (LaTeX)** yang bersih.
+**Riset Loh Ya** (`riset-loh-ya`) adalah teman kerja di **Antigravity, Claude Code, & OpenAI Codex** buat nemenin kamu nulis riset dan skripsi S1 berbasis angka dari nol sampai siap cetak: mulai dari nyari ide topik tanpa bikin mumet, nyusun bab satu per satu pakai persetujuan dulu sebelum lanjut, nyimpen PDF referensi biar nggak hilang, bikin grafik rapi yang bentuknya nggak berubah-ubah, nyiapin kuesioner buat turun ke lapangan, sampai jadi file **Word (`.docx`)** maupun **PDF (LaTeX)** yang bersih.
 
 ---
 
@@ -119,7 +120,8 @@ Bersiaplah punya folder skripsi serapi markas **Dewan Rongawi** dari hari pertam
 ```text
 <folder-skripsi-kamu>/
 ├── .gitignore                       # Menjaga file sampah & menyembunyikan data mentah responden
-├── AGENTS.md                        # Catatan aturan yang otomatis terbaca tiap buka chat baru
+├── AGENTS.md                        # Catatan aturan otomatis (Antigravity & Codex)
+├── CLAUDE.md                        # Penghubung aturan otomatis untuk Claude Code
 ├── profil-mahasiswa.md              # Biodata sendiri (default) + tabel tim kalau bareng teman
 ├── matakuliah.md                    # Daftar mata kuliah yang pernah diambil (tanpa nilai/IPK)
 ├── checklist-tahap.md               # Daftar centang Tahap 1–10 & tabel riwayat versi
@@ -180,7 +182,7 @@ Bersiaplah punya folder skripsi serapi markas **Dewan Rongawi** dari hari pertam
 
 ## Cara Pasang
 
-### Cara 1 — Pasang Global (Bisa Dipakai di Semua Folder)
+### 1. Antigravity
 
 ```powershell
 # Pasang langsung dari GitHub
@@ -191,19 +193,58 @@ agy plugin validate . --strict
 agy plugin enable riset-loh-ya
 ```
 
-> Tutup dan buka lagi Antigravity / `agy` setelah memasang biar ke-13 perintah di atas langsung muncul.
+> Tutup dan buka lagi Antigravity / `agy` setelah memasang biar ke-13 perintah langsung muncul. Kalau mau pasang lokal di satu folder saja, buat file `.agents/skills.json` berisi `{ "entries": [{ "path": "riset-loh-ya/skills" }] }`.
 
-### Cara 2 — Hubungkan di Satu Folder Kerja Saja
+---
 
-Taruh folder `riset-loh-ya/` bersebelahan dengan folder skripsimu, lalu buat file `.agents/skills.json` di folder utama:
+### 2. Claude Code
 
-```json
-{
-  "entries": [
-    { "path": "riset-loh-ya/skills" }
-  ]
-}
+**Opsi A — Lewat Plugin Marketplace Claude Code (Disarankan):**
+
+```text
+/plugin marketplace add Ranoes/riset-loh-ya
+/plugin install riset-loh-ya@riset-loh-ya
 ```
+
+*(Setelah terpasang, perintahnya bisa dipanggil via `/riset-loh-ya:skripsi-init`, `/riset-loh-ya:skripsi-topic`, dst., atau langsung ngobrol biasa.)*
+
+**Opsi B — Pasang Langsung ke `~/.claude/skills/` (Windows / macOS / Linux):**
+
+```powershell
+git clone https://github.com/Ranoes/riset-loh-ya.git
+cd riset-loh-ya
+
+# Windows PowerShell
+.\install.ps1 -Target claude -WithDeps
+
+# macOS / Linux / WSL
+./install.sh --target claude --with-deps
+```
+
+---
+
+### 3. OpenAI Codex CLI
+
+Semua 13 skill beserta skrip Python (`scripts/`) dan template-nya langsung jalan di Codex CLI.
+
+**Opsi A — Pakai Skrip Installer (Windows / macOS / Linux):**
+
+```powershell
+git clone https://github.com/Ranoes/riset-loh-ya.git
+cd riset-loh-ya
+
+# Windows PowerShell (pasang ke ~/.codex/skills + paket Python)
+.\install.ps1 -Target codex -WithDeps
+
+# macOS / Linux / WSL (atau ganti --target agents untuk ~/.agents/skills)
+./install.sh --target codex --with-deps
+```
+
+> Mau pasang sekaligus untuk **Codex + Claude Code**? Tinggal jalankan `.\install.ps1 -Target all -WithDeps` (atau `./install.sh --with-deps`).
+
+**Opsi B — Pakai `$skill-installer` di dalam Codex:**
+
+Kamu juga bisa arahkan `$skill-installer` ke folder skill di repo ini, lalu restart sesi Codex dan cek lewat `/skills` (panggil lewat `$skripsi-init`, `$skripsi-topic`, dst.).
 
 ---
 
@@ -211,14 +252,15 @@ Taruh folder `riset-loh-ya/` bersebelahan dengan folder skripsimu, lalu buat fil
 
 ### 1. Wajib *(Biar Bisa Bikin Word, Rumus Rapi, & Grafik)*
 - **Python 3.10+** dan **Git** (buat nyimpen riwayat revisi & kerja bareng tim).
-- Jalankan sekali perintah ini buat masang kebutuhan dasar:
+- Kalau tadi belum pakai `-WithDeps` / `--with-deps`, jalankan sekali perintah ini:
 
 ```powershell
 pip install -r skills/skripsi-docx/requirements.txt
 ```
 
 ### 2. Sangat Disarankan *(Biar Bisa Cari & Unduh Paper Otomatis)*
-- Pasang plugin **Scientific Literature** dari Marketplace Antigravity biar agent bisa langsung nyari jurnal, ngunduh PDF gratis ke `referensi/cadangan/`, baca isi paper, dan ngecek kebenaran kutipanmu. *(Kalau nggak dipasang, kamu tetap bisa pakai pencarian web dan masukin PDF manual.)*
+- **Khusus Antigravity:** Pasang plugin **Scientific Literature** dari Marketplace Antigravity biar agent bisa langsung nyari jurnal, ngunduh PDF gratis ke `referensi/cadangan/`, baca isi paper, dan ngecek kebenaran kutipanmu.
+- **Claude Code & Codex CLI:** Otomatis pakai pencarian web bawaan atau akses API jurnal terbuka (OpenAlex/CrossRef/arXiv), tetap ngasih link DOI resmi kalau kena *paywall*.
 
 ### 3. Opsional *(Tambahan Kalau Pengen Makin Mantap)*
 - **Microsoft Word (Windows):** buat langsung memperbarui nomor halaman Daftar Isi, Daftar Tabel, Daftar Gambar, dan Daftar Lampiran secara otomatis pakai tambahan `--update-fields`.

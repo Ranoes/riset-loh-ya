@@ -16,6 +16,7 @@ Use this skill to scaffold a persistent Markdown workspace so that student ident
 
 All templates live in `./resources/`:
 - [AGENTS.md](./resources/AGENTS.md) -> `<workspace>/AGENTS.md`
+- [CLAUDE.md](./resources/CLAUDE.md) -> `<workspace>/CLAUDE.md`
 - [profil-mahasiswa.md](./resources/profil-mahasiswa.md) -> `<workspace>/profil-mahasiswa.md`
 - [matakuliah.md](./resources/matakuliah.md) -> `<workspace>/matakuliah.md`
 - [checklist-tahap.md](./resources/checklist-tahap.md) -> `<workspace>/checklist-tahap.md`
@@ -28,9 +29,9 @@ All templates live in `./resources/`:
 ## Initialization Steps
 
 1. **Check Existing Files First (Non-Destructive):**
-   - Inspect the workspace root before writing. **Never overwrite** existing user files (`AGENTS.md`, `profil-mahasiswa.md`, `matakuliah.md`, `saran-dosen.md`, `kontrak-riset.md`, `bank-referensi.md`, etc.) unless the user explicitly asks to reset them.
+   - Inspect the workspace root before writing. **Never overwrite** existing user files (`AGENTS.md`, `CLAUDE.md`, `profil-mahasiswa.md`, `matakuliah.md`, `saran-dosen.md`, `kontrak-riset.md`, `bank-referensi.md`, etc.) unless the user explicitly asks to reset them.
 2. **Create Root Context Files:**
-   - Write `AGENTS.md`, `profil-mahasiswa.md`, `matakuliah.md`, `checklist-tahap.md`, `saran-dosen.md`, `kontrak-riset.md`, `bank-referensi.md`, `log-data-hasil.md`, and `.gitignore` (from `gitignore.template`, only if missing).
+   - Write `AGENTS.md`, `CLAUDE.md`, `profil-mahasiswa.md`, `matakuliah.md`, `checklist-tahap.md`, `saran-dosen.md`, `kontrak-riset.md`, `bank-referensi.md`, `log-data-hasil.md`, and `.gitignore` (from `gitignore.template`, only if missing).
    - If the user already provided biodata or a *Rekap Studi* in the same prompt/session, immediately fill `profil-mahasiswa.md` and extract **only the course list** (`Nama Mata Kuliah` + `(W)/(P)` if present—**no grades/NxK/IPK**) into `matakuliah.md`, then sync summary identity/electives into `AGENTS.md`.
 3. **Create `naskah/` Chapter Files:**
    - Create directory `naskah/` with skeleton Markdown files (only if missing), each starting with a non-printing HTML comment version header (`<!-- versi: v0.1 | dibuat: YYYY-MM-DD | diperbarui: YYYY-MM-DD | status: Draf Awal -->`):
@@ -58,7 +59,8 @@ All templates live in `./resources/`:
 6. **Plugin Readiness Check (`Scientific Literature`):**
    - Check if `literature-search-openalex`, `paper-finder`, and `citation-checker` are available in the active environment.
    - If **present**: confirm `Scientific Literature` is active and ready to search/download Open Access papers directly into `referensi/`.
-   - If **missing**: call `search_marketplace` for `antigravity-plugins-official/plugin/scientific-literature` and prompt the user with `<plugin-card>` to add it (fallback to `search_web` if declined).
+   - If **missing in Antigravity**: call `search_marketplace` for `antigravity-plugins-official/plugin/scientific-literature` and prompt the user with `<plugin-card>` to add it (fallback to web search if declined).
+   - If running in **Claude Code** or **OpenAI Codex CLI**: skip `search_marketplace` and use built-in web search or direct OpenAlex/CrossRef/arXiv API queries + official `https://doi.org/...` links for paper discovery & downloads.
 7. **Prompt User for Biodata & Rekap Studi (Mandatory Final Prompt if Incomplete):**
    - Ask the user to:
      1. Complete their biodata (`Nama`, `NIM`, `Prodi`, dll.) directly in `profil-mahasiswa.md` **or** reply with those details in chat *(defaults to **solo** research; if working as a 2–3+ researcher team on 1 study, also fill the optional **Daftar Tim Peneliti** table in `profil-mahasiswa.md`)*.
@@ -68,7 +70,7 @@ All templates live in `./resources/`:
 ## Verification
 
 After running, list all created/preserved files and confirm:
-- `AGENTS.md` uses uppercase `AGENTS.md` (auto-loaded by Antigravity on every new chat).
+- `AGENTS.md` uses uppercase `AGENTS.md` (auto-loaded by Antigravity & Codex CLI) and `CLAUDE.md` exists referencing `@AGENTS.md` (auto-loaded by Claude Code).
 - `.gitignore`, `profil-mahasiswa.md`, and `matakuliah.md` exist (`matakuliah.md` contains only course entries, no grades/GPA).
 - `naskah/`, `referensi/digunakan/`, `referensi/cadangan/`, `instrumen/`, `data/pra-riset/`, `data/mentah/`, `data/terolah/`, `analisis/`, `analisis/gambar/`, `audit-tahap/`, `output/`, and `versi/` exist.
 - No existing files were accidentally overwritten.

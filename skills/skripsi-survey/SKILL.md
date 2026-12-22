@@ -46,7 +46,7 @@ Use this skill during field data collection (`Tahap 5` / pra-survei) to translat
 ## Workflow
 
 1. **Extract Locked Context:** Read `profil-mahasiswa.md`, `kontrak-riset.md`, and `naskah/bab-01.md` (if available). Verify every variable & questionnaire item maps 1-to-1 to `M01`–`M03`, while rewriting item wording into everyday domain language.
-2. **Optional Reference Links (`gdrive`):** If the user wants hyperlinks inside the Google Form description (e.g., to the trifold PDF booklet or public reference standard overview), check whether the `gdrive` plugin/skill is installed and upload/share the PDFs first, or suggest installing `gdrive` if missing.
+2. **Optional Reference Links (`gdrive`):** If the user wants hyperlinks inside the Google Form description (e.g., to the trifold PDF booklet or public reference standard overview), use the `gdrive` plugin/skill if installed to upload/share the PDFs first (or in Claude Code / Codex CLI, or if `gdrive` is unavailable, ask the user to upload the PDF manually and share the URL).
 3. **Prepare JSON Payloads & Build `.docx`:**
    ```powershell
    python "<skill_dir>/scripts/build_survey_docx.py" --input <survey_payload.json> --output output/Surat_dan_Kuesioner_Responden.docx
