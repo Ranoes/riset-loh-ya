@@ -1,0 +1,64 @@
+{
+  "kop": {
+    "institusi": "UNIVERSITAS BRAWIJAYA",
+    "unit": "FAKULTAS ILMU KOMPUTER — PROGRAM STUDI SISTEM INFORMASI"
+  },
+  "header_dokumen": "SURAT PENGANTAR & KUESIONER PENELITIAN",
+  "judul": "Judul Skripsi Sesuai Kontrak Riset",
+  "sub_konteks": "Evaluasi penggunaan Sistem Pembuat Bahan Ajar AI oleh pengguna akhir",
+  "sapaan": "Yth. Bapak/Ibu Responden,",
+  "pengantar": "Perkenalkan saya mahasiswa Program Studi Sistem Informasi, Fakultas Ilmu Komputer, Universitas Brawijaya. Mohon kesediaan Bapak/Ibu untuk mengisi profil singkat serta kuesioner penilaian terhadap layanan Sistem Pembuat Bahan Ajar AI setelah mengikuti sesi demo/uji coba.",
+  "tujuan": [
+    "Mengetahui penilaian pengguna terhadap kelayakan hasil, kejelasan sumber rujukan dan batasan sistem, perlindungan privasi serta kendali pengguna.",
+    "Menguji pengaruh faktor pengalaman penggunaan sistem terhadap kepercayaan pengguna serta merumuskan prioritas perbaikannya."
+  ],
+  "manfaat": [
+    {
+      "sasaran": "Bagi Peneliti",
+      "uraian": "Memperoleh data penilaian empiris untuk menguji model hipotesis dan menyusun rekomendasi peningkatan proses bisnis dalam tugas akhir."
+    },
+    {
+      "sasaran": "Bagi Mitra / Institusi Pengguna",
+      "uraian": "Memberikan masukan terukur berdasarkan pengalaman langsung pengguna agar draf bahan ajar lebih mudah diverifikasi, meminimalkan perbaikan berulang, dan menjaga tata kelola privasi."
+    }
+  ],
+  "catatan_kerahasiaan": "Seluruh data dijaga kerahasiaannya dan disajikan secara anonim/agregat semata-mata untuk keperluan akademik.",
+  "profil_responden": [
+    {
+      "label": "Kode / Inisial Anonim",
+      "isian": "........................................ (Contoh: R-01)"
+    },
+    {
+      "label": "Bidang Ajar dan Tugas",
+      "isian": "........................................ (Contoh: Matematika / Guru Mapel)"
+    },
+    {
+      "label": "Pengalaman Memakai AI Generatif",
+      "isian": "[  ] Belum pernah   [  ] Jarang (<1x/mg)   [  ] Cukup sering (1-3x/mg)   [  ] Rutin (>3x/mg)"
+    }
+  ],
+  "peneliti": [
+    {
+      "nama": "Nama Mahasiswa",
+      "nim": "NIM Mahasiswa",
+      "prodi": "Sistem Informasi",
+      "fakultas_univ": "Fakultas Ilmu Komputer, Universitas Brawijaya",
+      "email": "mahasiswa@student.ub.ac.id"
+    }
+  ],
+  "halaman_2": {
+    "judul": "INSTRUMEN KUESIONER PENILAIAN SISTEM",
+    "petunjuk": "Beri tanda centang (v) pada kolom angka 1 sampai 5 sesuai pengalaman Bapak/Ibu setelah mencoba/melihat demo sistem.",
+    "skala_keterangan": "1 = Sangat Tidak Setuju | 2 = Tidak Setuju | 3 = Netral | 4 = Setuju | 5 = Sangat Setuju",
+    "butir": [
+      "Materi yang dihasilkan sistem membantu saya menyelesaikan penyusunan draf awal lebih cepat.",
+      "Isi bahan ajar yang dihasilkan sesuai dengan konteks topik dan tingkat yang saya pilih.",
+      "Saya mudah memahami dari buku atau sumber mana sistem mengambil informasi materi.",
+      "Peringatan keterbatasan atau catatan pemeriksaan membantu saya lebih berhati-hati sebelum memakai hasil sistem.",
+      "Saya merasa leluasa meninjau, menyunting, dan menyetujui draf sebelum digunakan secara nyata.",
+      "Sistem menjaga data input tetap aman dan tidak menampilkan konten yang merugikan pengguna.",
+      "Saya memercayai sistem ini sebagai alat bantu kerja jika tetap disertai proses pemeriksaan pengguna."
+    ],
+    "catatan_akhir": "Terima kasih atas waktu dan penilaian objektif Bapak/Ibu."
+  }
+}

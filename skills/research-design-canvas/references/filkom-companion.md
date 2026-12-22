@@ -32,6 +32,7 @@ RDMC Edisi Kuantitatif dipadankan dengan jalur **Nonimplementatif-Analitik** pad
   - Analisis melibatkan minimal **3 variabel/parameter**.
   - Pengumpulan data via wawancara/survei/kuesioner (instrumen tes/nontes) **wajib melalui uji validitas dan reliabilitas**.
   - Menerapkan metode kajian eksplanasi (evaluatif, deskriptif, asosiatif/korelatif, atau komparatif) dengan kerangka kerja/metode baku dan pendekatan statistik.
+  - **Penyelarasan PLO Peningkatan Proses Bisnis (Nonimplementatif) dengan IPMA:** Jika mahasiswa menargetkan capaian pembelajaran proses bisnis/pengembangan berkelanjutan sistem informasi tanpa membangun aplikasi (*non-rancang bangun*), kombinasikan pengujian kausal/struktural (mis. **PLS-SEM**) dengan **IPMA (*Importance–Performance Map Analysis*)**. IPMA menjembatani hasil statistik (*total effect* = *importance* vs *rescaled latent variable scores* 0–100 = *performance*) menjadi **prioritas perbaikan proses bisnis dan sistem berbasis kuadran** tanpa menambah hipotesis baru di luar `M02`. *Syarat teknis wajib:* seluruh indikator berkode searah positif sebelum rescaling dan *outer weights* konstruk relevan bernilai positif (atau validasikan batasannya).
 - **MDI (Manajemen Data dan Informasi) — Analitik:**
   - Hipotesis menguji dampak penerapan *data warehouse*, *business intelligence*, basis data terdistribusi, atau *data mining* terhadap tujuan bisnis organisasi.
   - Penentuan variabel bersumber dari studi pustaka topik sejenis dalam **5 tahun terakhir**.

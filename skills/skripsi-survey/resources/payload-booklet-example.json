@@ -1,0 +1,89 @@
+{
+  "halaman_luar": [
+    {
+      "tag": "PANEL LIPAT DALAM",
+      "blok": [
+        {
+          "judul": "Peran Sistem vs Peran Pengguna",
+          "pengantar": "Sistem bertugas menyusun draf awal terstruktur dari rujukan resmi, sedangkan keputusan mutu sepenuhnya berada di tangan pengguna.",
+          "poin": [
+            { "label": "Draf Cepat", "isi": "Menyusun bacaan, kuis, atau ringkasan dari buku rujukan." },
+            { "label": "Kontrol Penuh", "isi": "Pengguna meninjau, menyunting, atau menyetujui sebelum terbit." }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "PANEL BELAKANG",
+      "blok": [
+        {
+          "judul": "Tentang Penelitian Evaluasi",
+          "pengantar": "Evaluasi ini menghimpun pengalaman nyata pengguna terhadap kelayakan draf, kejelasan sumber, dan keamanan proses kerja.",
+          "poin": [
+            { "label": "Durasi Kuesioner", "isi": "± 5 menit secara sukarela dan anonim." },
+            { "label": "Manfaat", "isi": "Menentukan prioritas perbaikan fitur & alur verifikasi." }
+          ],
+          "label_catatan": "Kerahasiaan",
+          "kotak_catatan": "Data diolah secara agregat tanpa menyebut identitas pribadi responden."
+        }
+      ]
+    },
+    {
+      "tag": "HALAMAN DEPAN (SAMPUL)",
+      "institusi": "UNIVERSITAS BRAWIJAYA • FILKOM",
+      "judul": "PANDUAN RINGKAS SISTEM AI",
+      "subjudul": "Asisten Penyusun Draf Bahan Ajar Berbasis Rujukan",
+      "ringkasan": "Ringkasan praktis cara kerja sistem, fitur utama, dan peran verifikasi pengguna sebelum pengisian kuesioner evaluasi.",
+      "poin": [
+        { "label": "Berbasis Rujukan", "isi": "Mengacu pada dokumen/buku kurikulum terindeks." },
+        { "label": "Tetap Terkendali", "isi": "Tidak otomatis terbit ke pengguna akhir tanpa persetujuan." }
+      ],
+      "catatan_kaki": "Cetak Duplex 1 Lembar A4 Landscape • Lipat 3 Bagian"
+    }
+  ],
+  "halaman_dalam": [
+    {
+      "tag": "PANEL DALAM KIRI",
+      "blok": [
+        {
+          "judul": "1. Alur Kerja Ringkas",
+          "bernourut": true,
+          "poin": [
+            "Pilih mata pelajaran, tingkat, topik, dan jenis konten.",
+            "Sistem mencari potongan materi relevan dan menyusun draf.",
+            "Pengguna meninjau isi, sumber, dan peringatan keterbatasan.",
+            "Sunting manual atau regenerasi sebelum menyetujui publikasi."
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "PANEL DALAM TENGAH",
+      "blok": [
+        {
+          "judul": "2. Jenis Luaran yang Didukung",
+          "poin": [
+            { "label": "Materi Bacaan", "isi": "Teks pengantar hingga studi kasus terstruktur." },
+            { "label": "Latihan & Evaluasi", "isi": "Soal pilihan ganda, pretest, dan esai beserta rubrik." },
+            { "label": "Ringkasan Visual", "isi": "Kartu ringkas (flashcard) dan peta konsep (mindmap)." }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "PANEL DALAM KANAN",
+      "blok": [
+        {
+          "judul": "3. Hal yang Perlu Diperiksa Pengguna",
+          "poin": [
+            "Ketepatan isi terhadap capaian pembelajaran & kesesuaian bahasa.",
+            "Kelengkapan sumber buku dan kewajaran ilustrasi/gambar (jika dipakai).",
+            "Privasi data saat menyunting atau memasukkan catatan tambahan."
+          ],
+          "label_catatan": "Keterbukaan",
+          "kotak_catatan": "Penilaian kritis membantu mengidentifikasi bagian sistem yang paling mendesak diperbaiki."
+        }
+      ]
+    }
+  ]
+}

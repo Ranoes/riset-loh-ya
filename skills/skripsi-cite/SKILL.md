@@ -28,7 +28,7 @@ Read the exact citation rules and templates before editing or checking:
 2. **Audit & Format Daftar Referensi (`RF`):**
    - Must be a **Daftar Referensi** (only works cited in text), **never** a bibliography of unread works.
    - Sort **alphabetically** by first author's last name, then publication year (`a`, `b` suffixes for same author + same year).
-   - Apply Indonesian keywords (`dan`/`&`, `Dalam:`, `Tersedia melalui:`, `Tersedia di:`, `[Diakses ...]`, `[online]`, `[e-journal]`, `[e-book]`).
+   - Apply Indonesian keywords (`dan`/`&`, `Dalam:`, `Tersedia melalui:`, `Tersedia di:`, `[Diakses ...]`, `[online]`, `[e-journal]`, `[e-book]`). When compiling clean digital/`.docx` manuscripts with clickable URLs/DOIs, omitting trailing `[Diakses <tanggal>]` suffixes is acceptable if preferred by the advisor—keep URL formatting consistent across all entries.
 3. **1-to-1 Synchronization, Download Tracking & Integrity Check (`bank-referensi.md` & `referensi/`):**
    - Scan manuscript files (e.g., `naskah/*.md`, `skripsi-latex/babs/*.tex`, or user-supplied text) and local files in `referensi/`, then update `bank-referensi.md`:
      - **Status Pakai:** Mark cited works as `DIGUNAKAN` (with exact chapter/section locations, e.g., `Bab 1, Bab 2 (LR02)`) and uncited/archived works as `TIDAK DIGUNAKAN`. **Only `DIGUNAKAN` entries may appear in the final `Daftar Referensi (RF)`.**

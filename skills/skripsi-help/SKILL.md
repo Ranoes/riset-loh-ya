@@ -19,14 +19,15 @@ When invoked, output a **one-shot, clear, scannable quick reference** in Indones
 | `/research-design-canvas` | Menyusun dari nol / alur lengkap | Orkestrator interaktif (`LB` → `LR` → `M`), salin *worksheet* kosong, dan kompilasi `KLB`/`KLR`. |
 | `/skripsi-init` | Memulai project skripsi persisten | Membuat `AGENTS.md`, `profil-mahasiswa.md`, `matakuliah.md`, `checklist-tahap.md`, `saran-dosen.md`, `kontrak-riset.md`, `bank-referensi.md`, `log-data-hasil.md`, `naskah/`, `referensi/`, `data/`, & `analisis/`. |
 | `/skripsi-topic` | Awal penentuan topik/judul | Mencari/memvalidasi topik **Nonimplementatif-Analitik** dari MK pilihan, cek bidang FILKOM, turunkan variabel & instrumen. |
-| `/skripsi-audit` | Cek kualitas draf/proposal | Audit item-per-item kode checklist (`CLB*`, `CLR*`, `M*`), deteksi *red flags* RDMC, beri saran perbaikan. |
+| `/skripsi-audit` | Cek kualitas draf/proposal | Audit item-per-item kode checklist (`CLB*`, `CLR*`, `M*`), konsistensi cakupan lapangan, anti-kebocoran istilah repo/internal, & beri saran perbaikan. |
 | `/skripsi-cite` | Merapikan sitasi & referensi | Format & sinkronisasi 1-ke-1 sitasi teks, status (`DIGUNAKAN`/`TIDAK DIGUNAKAN` & `SUDAH DIUNDUH`/`BELUM DIUNDUH`), unduh OA ke `referensi/`, & `RF` **Harvard-Anglia**. |
-| `/skripsi-polish` | *Proofreading* naskah | Cek judul (10–15 kata), abstrak (200–300 kata), KBBI baku, ejaan `di/ke/dari`, *italic*, `Tabel/Gambar X.Y`, & plagiasi `<25%`. |
+| `/skripsi-polish` | *Proofreading* naskah | Cek judul (10–15 kata), abstrak (200–300 kata), KBBI baku, ejaan `di/ke/dari`, *italic*, `Tabel/Gambar X.Y`, kebocoran artefak internal, & plagiasi `<25%`. |
 | `/skripsi-humanize` | Menghilangkan kesan tulisan AI | Menaturalkan ritme kalimat, membuang klise/transisi repetitif AI tanpa mengubah logika RDMC, angka, & KBBI. |
 | `/skripsi-paraphrase` | Bab 2, Bab 5, & turunkan similarity | Parafrase struktural berbasis ide inti + sintesis dengan sitasi **Harvard-Anglia** (bukan tukar sinonim) agar `<25%`. |
 | `/skripsi-export` | Konversi ke Bab 1–6 | Mengubah `KLB`, `KLR`, `M01`–`M05`, `RF`, & `log-data-hasil.md` menjadi struktur Bab Skripsi FILKOM (tanpa Jadwal Penelitian). |
-| `/skripsi-docx` | Cetak dokumen Word `.docx` | Membangkitkan file `.docx` resmi dari 4 template workspace (`praproposal`, `proposal`, `skripsi`, `rdmc`) dengan struktur Bab 1–3 RDMC & sitasi Harvard-Anglia. |
+| `/skripsi-docx` | Cetak dokumen Word `.docx` | Membangkitkan file `.docx` resmi (`praproposal`, `proposal`, `skripsi`, `rdmc`) dengan persamaan OMML, tautan klik, tabel `tblHeader`/`cantSplit`, & `--update-fields`. |
 | `/skripsi-latex` | Kontrol penuh `skripsi-latex` | Mengelola `template.tex` (metadata & mode proposal/skripsi), `abstrak.tex`/`abstract.tex`/`prakata.tex`, sinkronisasi `babs/*.tex`, `referensi.bib`, diagram `babs/images/`, audit, & kompilasi PDF. |
+| `/skripsi-survey` | Paket lapangan & responden | Membuat surat + kuesioner 2 halaman hitam-putih `Calibri` bebas jargon, booklet lipat 3 A4 *landscape*, skrip Google Form (`.gs`), & draf pesan WA. |
 | `/skripsi-help` | Lupa kode / bingung mulai | Menampilkan panduan cepat ini. |
 
 ### 2. File Memori Persisten, `audit-tahap/`, & Integrasi `Scientific Literature`

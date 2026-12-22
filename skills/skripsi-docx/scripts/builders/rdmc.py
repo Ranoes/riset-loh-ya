@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import os
 
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -47,7 +48,7 @@ class RdmcBuilder(BaseDocxBuilder):
                 elif isinstance(v, dict) and v.get("text"):
                     parts.append(v["text"])
                 elif isinstance(v, dict) and v.get("items"):
-                    parts.extend(f"{i+1}. {it}" for i, it in enumerate(v["items"]))
+                    parts.append("\n".join(f"{i+1}. {it}" for i, it in enumerate(v["items"])))
             return "\n\n".join(parts)
         return str(val or "")
 
@@ -77,22 +78,44 @@ class RdmcBuilder(BaseDocxBuilder):
     def _update_references(self, raw_refs: list[str]) -> None:
         assert self.doc is not None
         if len(self.doc.tables) > 34 and len(self.doc.tables[34].rows) > 0:
-            self.doc.tables[34].rows[0].cells[0].paragraphs[0].text = (
+            self.set_para_text_preserve_style(
+                self.doc.tables[34].rows[0].cells[0].paragraphs[0],
                 "Susun seluruh referensi yang diacu dari dalam naskah dalam bentuk daftar menggunakan "
-                "adaptasi gaya Harvard-Anglia (Panduan Skripsi FILKOM UB v3.0), diurutkan alfabetis."
+                "adaptasi gaya Harvard-Anglia (Panduan Skripsi FILKOM UB v3.0), diurutkan alfabetis.",
             )
         refs = sorted(raw_refs, key=lambda x: x.lower())
-        if refs:
-            for idx in range(114, min(124, len(self.doc.paragraphs))):
-                ref_idx = idx - 114
-                self.set_para_inline_preserve_style(
-                    self.doc.paragraphs[idx],
-                    refs[ref_idx] if ref_idx < len(refs) else "",
-                    allow_bold=False,
-                )
-            for extra in refs[10:]:
-                p_extra = self.doc.add_paragraph()
-                self.add_inline_formatted_runs(p_extra, extra, allow_bold=False)
+        if not refs:
+            return
+
+        slot_paras = [self.doc.paragraphs[idx] for idx in range(114, min(124, len(self.doc.paragraphs)))]
+        if not slot_paras:
+            return
+
+        tmpl_p = slot_paras[-1]
+        ref_pPr = copy.deepcopy(tmpl_p._p.pPr) if tmpl_p._p.pPr is not None else None
+        ref_rPr = (
+            copy.deepcopy(tmpl_p.runs[0]._r.rPr)
+            if tmpl_p.runs and tmpl_p.runs[0]._r.rPr is not None
+            else None
+        )
+
+        for i, p in enumerate(slot_paras):
+            if i < len(refs):
+                self.set_para_inline_preserve_style(p, refs[i], allow_bold=False)
+            else:
+                p._p.getparent().remove(p._p)
+
+        anchor = slot_paras[-1]
+        for extra in refs[len(slot_paras) :]:
+            p_extra = self.insert_paragraph_after(anchor)
+            if ref_pPr is not None:
+                old_pPr = p_extra._p.pPr
+                if old_pPr is not None:
+                    p_extra._p.replace(old_pPr, copy.deepcopy(ref_pPr))
+                else:
+                    p_extra._p.insert(0, copy.deepcopy(ref_pPr))
+            self.add_inline_formatted_runs(p_extra, extra, allow_bold=False, template_rPr=ref_rPr)
+            anchor = p_extra
 
     def _fill_checklists(self, checklist: dict) -> None:
         assert self.doc is not None
@@ -103,7 +126,14 @@ class RdmcBuilder(BaseDocxBuilder):
                     if code not in checklist:
                         continue
                     entry = checklist[code]
-                    tbl.rows[ri].cells[2].paragraphs[0].text = "v" if entry.get("ok", True) else "o"
+                    self.set_para_text_preserve_style(
+                        tbl.rows[ri].cells[2].paragraphs[0],
+                        "v" if entry.get("ok", True) else "o",
+                    )
                     evidence = entry.get("evidence", "")
                     if evidence and ri + 1 < len(tbl.rows) and not tbl.rows[ri + 1].cells[0].text.strip():
-                        tbl.rows[ri + 1].cells[1].paragraphs[0].text = str(evidence)
+                        self.set_para_inline_preserve_style(
+                            tbl.rows[ri + 1].cells[1].paragraphs[0],
+                            str(evidence),
+                            allow_bold=False,
+                        )

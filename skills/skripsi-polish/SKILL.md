@@ -27,6 +27,7 @@ Read sections 3 and 4 before auditing or editing:
    - Replace spoken/non-standard words with KBBI standard terms (`nampak` -> `tampak`, `algoritma` -> `algoritme`, `analisa` -> `analisis`, replace `rancang bangun` with `pengembangan`/`perancangan`).
    - Remove hyperbole, exaggeration, and vague wording (RDMC `LR` rule).
    - Replace positional references (*"di atas"*, *"di bawah"*) with explicit labels (`Tabel X.Y`, `Gambar X.Y`).
+   - Flag leftover internal repository names, internal API paths, raw source-code filenames, or uncleaned Markdown/HTML artifacts (`**`, `<br>`, `;;`) in prose and tables.
 3. **Tables, Figures, Equations, Pseudocode & Layout (`3.6.1`, `3.6.3`–`3.6.4`):**
    - `Tabel X.Y` bold **above** table (no trailing period); `Gambar X.Y` bold **below** figure (no trailing period); every table/figure/appendix referenced in text.
    - Equations right-aligned `(X.Y)` and referenced as `Persamaan X.Y`.

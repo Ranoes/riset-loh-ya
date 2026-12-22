@@ -30,6 +30,8 @@ Always read before auditing:
    - `LR01`–`LR06`: Hyperbole/vague claims; uncited factual or evaluative claims; textbook definition/formula copying; tool tutorials; unintegrated paper lists without gap synthesis.
    - `M01`–`M05`: Missing score types (`Single-item`, `Summed`, `Net/difference`); variables/links missing from hypothesis model or $H_0$/$H_a$; non-repeatable data collection or missing confounding variables (`M04-02`); *"analisis kebutuhan"* mistakenly placed in `M05`; hypotheses not mapped to inferential statistical tests (`M05-01`).
    - Cross-check variable names and counts across `LB04`, `LB05`, `LR03`, and `M01`–`M05`.
+   - **Field-Scope Consistency (`LB02`–`LB03`–`M04`):** Whenever fieldwork, pilot demos, or population access narrows (e.g., to a single education level, organizational unit, or subset of features), verify that `LB02` (Ruang Lingkup), `LB03` (Bukti & Urgensi), `M04` (Subjek & Sampling), and `M04-02` (Variabel Pengganggu) stay synchronized so generalization claims never exceed observed empirical scope.
+   - **Internal Artifact & Jargon Leakage Check:** Flag internal source-code repository names, unexposed developer endpoints, raw implementation file names, or non-user-facing technical codenames leaking into academic prose—especially when the instrument targets non-technical respondents (teachers/staff/end-users).
 3. **Apply Additive FILKOM & Bab 4–5 Advisor Checks (Non-Overriding):**
    - Verify sampling strategy/size justification (`M04`), instrument validity/reliability (`M03`), and preprocessing/normality testing (`M05`) where applicable.
    - Flag any field-specific shortfall from [filkom-companion.md](../research-design-canvas/references/filkom-companion.md) (no schedule checks).

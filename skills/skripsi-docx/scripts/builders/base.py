@@ -10,13 +10,81 @@ from abc import ABC, abstractmethod
 from pathlib import Path
 
 import docx
-from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_ALIGN_VERTICAL, WD_TABLE_ALIGNMENT
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm
 
 from .diagram import DiagramRenderer
+from .omml import latex_to_omml_element
+
+_INLINE_TOKEN_RE = re.compile(
+    r"(\\\$)"
+    r"|(\$\$.+?\$\$)"
+    r"|(\$(?!\s)[^$\n]+?(?<!\s)\$)"
+    r"|(`[^`\n]+`)"
+    r"|(\[[^\]]+\]\(https?://[^\s)]+\))"
+    r"|(https?://[^\s<>\]\"']+)"
+    r"|(\n)"
+    r"|(\*\*\*.+?\*\*\*)"
+    r"|(\*\*.+?\*\*)"
+    r"|((?<!\*)\*(?!\s).+?(?<!\s)\*(?!\*))",
+    re.DOTALL,
+)
+_BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
+_CAPTION_PREFIX_RE = re.compile(
+    r"^(?:Tabel|Gambar)\s+(?:(?:\d+(?:\.\d+)*|[A-Z]\.\d+|L\d+\.\d+)\s*[:.\-]?\s*)?",
+    re.IGNORECASE,
+)
+
+
+def _get_list_separator() -> str:
+    """Return the host list separator (';' on Indonesian Windows, ',' otherwise)."""
+    if os.name == "nt":
+        try:
+            import winreg
+
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Control Panel\International") as key:
+                val, _ = winreg.QueryValueEx(key, "sList")
+                if val in (";", ","):
+                    return str(val)
+        except OSError:
+            pass
+    return ";" if os.name == "nt" else ","
+
+
+def _looks_like_math(expr: str) -> bool:
+    """Distinguish LaTeX formulas ($H_0$, $p < 0.05$) from currency prose ($100 to $200)."""
+    s = expr.strip()
+    if not s:
+        return False
+    if re.match(r"^\d+(?:[.,]\d+)?(?:\s+[A-Za-z]{2,}\b|\s*$)", s):
+        return False
+    if any(ch in s for ch in ("\\", "^", "_", "=", "<", ">", "+", "{", "}", "×", "±", "≤", "≥", "≠")):
+        return True
+    return bool(re.match(r"^[A-Za-z](?:[A-Za-z0-9]*|\s*[-+/*]\s*[A-Za-z0-9]+)*$", s))
+
+
+def _split_url_trailing(raw_url: str) -> tuple[str, str]:
+    """Separate trailing sentence punctuation (e.g. '.', ',', ')') from bare URLs."""
+    url = raw_url
+    trail = ""
+    while url:
+        last = url[-1]
+        if last in ".,;:!?\"'":
+            trail = last + trail
+            url = url[:-1]
+        elif last == ")" and url.count(")") > url.count("("):
+            trail = last + trail
+            url = url[:-1]
+        elif last == "]" and url.count("]") > url.count("["):
+            trail = last + trail
+            url = url[:-1]
+        else:
+            break
+    return url, trail
 
 
 class BaseDocxBuilder(ABC):
@@ -30,6 +98,10 @@ class BaseDocxBuilder(ABC):
         self.warnings: list[str] = []
         self.diagram_renderer = DiagramRenderer(warnings=self.warnings)
         self._diagram_dir: str = ""
+        self._current_chapter_num: int = 0
+        self._chapter_table_seq: int = 0
+        self._chapter_figure_seq: int = 0
+        self._in_appendix: bool = False
 
     def _resolve_template(self, custom_path: str | None) -> str:
         """Resolve template: explicit override -> CWD workspace file -> bundled plugin template."""
@@ -61,6 +133,10 @@ class BaseDocxBuilder(ABC):
         """Run the full build pipeline and write output_path."""
         self.warnings.clear()
         self.diagram_renderer.last_engines.clear()
+        self._current_chapter_num = 0
+        self._chapter_table_seq = 0
+        self._chapter_figure_seq = 0
+        self._in_appendix = False
         self.doc = self.create_document()
         with tempfile.TemporaryDirectory() as tmp_dir:
             self._diagram_dir = tmp_dir
@@ -82,10 +158,11 @@ class BaseDocxBuilder(ABC):
 
     @classmethod
     def set_para_inline_preserve_style(cls, para, text: str, allow_bold: bool = False) -> None:
-        """Replace paragraph text using first run's rPr while rendering *italic* (and optional bold)."""
+        """Replace paragraph text using first run's rPr while rendering inline formatting, URLs, and OMML."""
         template_rPr = copy.deepcopy(para.runs[0]._r.rPr) if para.runs and para.runs[0]._r.rPr is not None else None
-        for r in list(para.runs):
-            r._element.getparent().remove(r._element)
+        for child in list(para._p):
+            if not child.tag.endswith("}pPr"):
+                para._p.remove(child)
         cls.add_inline_formatted_runs(para, text, allow_bold=allow_bold, template_rPr=template_rPr)
 
     @staticmethod
@@ -130,36 +207,282 @@ class BaseDocxBuilder(ABC):
         return p
 
     @staticmethod
+    def _apply_run_style(r, template_rPr, bold: bool | None, italic: bool, allow_bold: bool) -> None:
+        if template_rPr is not None:
+            r._r.insert(0, copy.deepcopy(template_rPr))
+        if bold is True and allow_bold:
+            r.bold = True
+        elif not allow_bold and r._r.rPr is not None and r._r.rPr.find(qn("w:b")) is not None:
+            r.bold = False
+        if italic:
+            r.italic = True
+
+    @staticmethod
+    def _add_hyperlink_run(
+        para,
+        url: str,
+        display_text: str,
+        template_rPr=None,
+        bold: bool | None = None,
+        italic: bool = False,
+        allow_bold: bool = False,
+    ) -> None:
+        part = para.part
+        r_id = part.relate_to(url, RT.HYPERLINK, is_external=True)
+        h_el = OxmlElement("w:hyperlink")
+        h_el.set(qn("r:id"), r_id)
+        h_el.set(qn("r:history"), "1")
+
+        r_el = OxmlElement("w:r")
+        rPr = copy.deepcopy(template_rPr) if template_rPr is not None else OxmlElement("w:rPr")
+        if not allow_bold:
+            for b_tag in (qn("w:b"), qn("w:bCs")):
+                existing_b = rPr.find(b_tag)
+                if existing_b is not None:
+                    rPr.remove(existing_b)
+        elif bold is True and rPr.find(qn("w:b")) is None:
+            rPr.append(OxmlElement("w:b"))
+        if italic and rPr.find(qn("w:i")) is None:
+            rPr.append(OxmlElement("w:i"))
+
+        has_hyperlink_style = False
+        try:
+            has_hyperlink_style = any(s.name == "Hyperlink" for s in para._parent.part.document.styles)
+        except Exception:
+            has_hyperlink_style = False
+
+        if has_hyperlink_style:
+            if rPr.find(qn("w:rStyle")) is None:
+                rs = OxmlElement("w:rStyle")
+                rs.set(qn("w:val"), "Hyperlink")
+                rPr.insert(0, rs)
+        else:
+            if rPr.find(qn("w:color")) is None:
+                c = OxmlElement("w:color")
+                c.set(qn("w:val"), "0563C1")
+                rPr.append(c)
+            if rPr.find(qn("w:u")) is None:
+                u = OxmlElement("w:u")
+                u.set(qn("w:val"), "single")
+                rPr.append(u)
+
+        r_el.append(rPr)
+        t_el = OxmlElement("w:t")
+        if display_text.startswith(" ") or display_text.endswith(" "):
+            t_el.set(qn("xml:space"), "preserve")
+        t_el.text = display_text
+        r_el.append(t_el)
+        h_el.append(r_el)
+        para._p.append(h_el)
+
+    @classmethod
+    def _emit_inline_tokens(
+        cls,
+        para,
+        text: str,
+        allow_bold: bool = False,
+        template_rPr=None,
+        bold: bool | None = None,
+        italic: bool = False,
+    ) -> None:
+        pos = 0
+        for m in _INLINE_TOKEN_RE.finditer(text):
+            if m.start() > pos:
+                plain = re.sub(r";{2,}", ";", text[pos : m.start()])
+                if plain:
+                    r = para.add_run(plain)
+                    cls._apply_run_style(r, template_rPr, bold, italic, allow_bold)
+
+            tok = m.group(0)
+            if m.group(1):  # \$
+                r = para.add_run("$")
+                cls._apply_run_style(r, template_rPr, bold, italic, allow_bold)
+            elif m.group(2):  # $$...$$
+                para._p.append(latex_to_omml_element(tok[2:-2]))
+            elif m.group(3):  # $...$
+                inner = tok[1:-1]
+                if _looks_like_math(inner):
+                    para._p.append(latex_to_omml_element(inner))
+                else:
+                    r = para.add_run(tok)
+                    cls._apply_run_style(r, template_rPr, bold, italic, allow_bold)
+            elif m.group(4):  # `code`
+                r = para.add_run(tok[1:-1])
+                cls._apply_run_style(r, template_rPr, bold, italic, allow_bold)
+            elif m.group(5):  # [label](url)
+                lm = re.match(r"^\[([^\]]+)\]\((https?://[^\s)]+)\)$", tok)
+                if lm:
+                    cls._add_hyperlink_run(
+                        para, lm.group(2), lm.group(1), template_rPr, bold, italic, allow_bold
+                    )
+            elif m.group(6):  # bare URL
+                url, trail = _split_url_trailing(tok)
+                if url:
+                    cls._add_hyperlink_run(para, url, url, template_rPr, bold, italic, allow_bold)
+                if trail:
+                    trail = re.sub(r";{2,}", ";", trail)
+                    r = para.add_run(trail)
+                    cls._apply_run_style(r, template_rPr, bold, italic, allow_bold)
+            elif m.group(7):  # \n
+                para.add_run().add_break()
+            elif m.group(8):  # ***...***
+                cls._emit_inline_tokens(
+                    para, tok[3:-3], allow_bold=allow_bold, template_rPr=template_rPr, bold=True, italic=True
+                )
+            elif m.group(9):  # **...**
+                cls._emit_inline_tokens(
+                    para, tok[2:-2], allow_bold=allow_bold, template_rPr=template_rPr, bold=True, italic=italic
+                )
+            elif m.group(10):  # *...*
+                cls._emit_inline_tokens(
+                    para, tok[1:-1], allow_bold=allow_bold, template_rPr=template_rPr, bold=bold, italic=True
+                )
+            pos = m.end()
+
+        if pos < len(text):
+            tail = re.sub(r";{2,}", ";", text[pos:])
+            if tail:
+                r = para.add_run(tail)
+                cls._apply_run_style(r, template_rPr, bold, italic, allow_bold)
+
+    @classmethod
     def add_inline_formatted_runs(
+        cls,
         para,
         text: str,
         allow_bold: bool = False,
         template_rPr=None,
     ) -> None:
-        """Render *italic* cleanly and strip stray **bold** in prose unless allow_bold=True."""
-        tokens = re.split(r"(\*\*.*?\*\*|\*[^*]+\*)", str(text))
-        for tok in tokens:
-            if not tok:
-                continue
-            if tok.startswith("**") and tok.endswith("**") and len(tok) > 4:
-                r = para.add_run(tok[2:-2])
-                if template_rPr is not None:
-                    r._r.insert(0, copy.deepcopy(template_rPr))
-                if allow_bold:
-                    r.bold = True
-                elif r._r.rPr is not None and r._r.rPr.find(qn("w:b")) is not None:
-                    r.bold = False
-            elif tok.startswith("*") and tok.endswith("*") and len(tok) > 2:
-                r = para.add_run(tok[1:-1])
-                if template_rPr is not None:
-                    r._r.insert(0, copy.deepcopy(template_rPr))
-                r.italic = True
+        """Render nested *italic*, **bold**, `code`, <br/>, URLs, and $math$ as native OMML."""
+        normalized = _BR_RE.sub("\n", str(text))
+        cls._emit_inline_tokens(para, normalized, allow_bold=allow_bold, template_rPr=template_rPr)
+
+    def _create_restarted_num_id(self, style_name: str | None) -> str | None:
+        """Clone the style's numbering definition with <w:startOverride w:val='1'/> for fresh lists."""
+        if not self.doc or not style_name:
+            return None
+        try:
+            style = self.doc.styles[style_name]
+        except KeyError:
+            return None
+        num_pr = style._element.find(".//" + qn("w:numPr"))
+        if num_pr is None:
+            return None
+        num_id_el = num_pr.find(qn("w:numId"))
+        base_num_id = num_id_el.get(qn("w:val")) if num_id_el is not None else None
+        if not base_num_id:
+            return None
+        try:
+            numbering_el = self.doc.part.numbering_part.numbering_definitions._numbering
+        except Exception:
+            return None
+
+        abs_id = None
+        max_id = 0
+        last_num = None
+        for num_el in numbering_el.findall(qn("w:num")):
+            last_num = num_el
+            nid = num_el.get(qn("w:numId"))
+            if nid and nid.isdigit():
+                max_id = max(max_id, int(nid))
+            if nid == base_num_id:
+                abs_el = num_el.find(qn("w:abstractNumId"))
+                if abs_el is not None:
+                    abs_id = abs_el.get(qn("w:val"))
+        if abs_id is None:
+            return None
+
+        new_id = str(max_id + 1)
+        new_num = OxmlElement("w:num")
+        new_num.set(qn("w:numId"), new_id)
+        abs_ref = OxmlElement("w:abstractNumId")
+        abs_ref.set(qn("w:val"), abs_id)
+        new_num.append(abs_ref)
+        lvl_ov = OxmlElement("w:lvlOverride")
+        lvl_ov.set(qn("w:ilvl"), "0")
+        start_ov = OxmlElement("w:startOverride")
+        start_ov.set(qn("w:val"), "1")
+        lvl_ov.append(start_ov)
+        new_num.append(lvl_ov)
+        if last_num is not None:
+            last_num.addnext(new_num)
+        else:
+            numbering_el.append(new_num)
+        return new_id
+
+    @staticmethod
+    def _apply_num_id(para, num_id: str) -> None:
+        pPr = para._p.get_or_add_pPr()
+        old = pPr.find(qn("w:numPr"))
+        if old is not None:
+            pPr.remove(old)
+        num_pr = OxmlElement("w:numPr")
+        ilvl = OxmlElement("w:ilvl")
+        ilvl.set(qn("w:val"), "0")
+        nid = OxmlElement("w:numId")
+        nid.set(qn("w:val"), num_id)
+        num_pr.append(ilvl)
+        num_pr.append(nid)
+        pPr.append(num_pr)
+
+    @staticmethod
+    def _append_field(para, instr: str, cached_text: str = "") -> None:
+        r_beg = OxmlElement("w:r")
+        fc_beg = OxmlElement("w:fldChar")
+        fc_beg.set(qn("w:fldCharType"), "begin")
+        r_beg.append(fc_beg)
+        para._p.append(r_beg)
+
+        r_ins = OxmlElement("w:r")
+        it = OxmlElement("w:instrText")
+        it.set(qn("xml:space"), "preserve")
+        it.text = f" {instr.strip()} "
+        r_ins.append(it)
+        para._p.append(r_ins)
+
+        r_sep = OxmlElement("w:r")
+        fc_sep = OxmlElement("w:fldChar")
+        fc_sep.set(qn("w:fldCharType"), "separate")
+        r_sep.append(fc_sep)
+        para._p.append(r_sep)
+
+        if cached_text:
+            r_val = OxmlElement("w:r")
+            t = OxmlElement("w:t")
+            t.text = cached_text
+            r_val.append(t)
+            para._p.append(r_val)
+
+        r_end = OxmlElement("w:r")
+        fc_end = OxmlElement("w:fldChar")
+        fc_end.set(qn("w:fldCharType"), "end")
+        r_end.append(fc_end)
+        para._p.append(r_end)
+
+    def _append_caption_paragraph(self, cap_text: str, kind: str, caption_styles: list[str]) -> None:
+        assert self.doc is not None
+        cap_style = self.resolve_style(caption_styles)
+        p = self.doc.add_paragraph(style=cap_style) if cap_style else self.doc.add_paragraph()
+        if not cap_style:
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+
+        if not self._in_appendix and self._current_chapter_num > 0 and cap_style is not None:
+            if kind == "Tabel":
+                self._chapter_table_seq += 1
+                seq_num = self._chapter_table_seq
             else:
-                r = para.add_run(tok)
-                if template_rPr is not None:
-                    r._r.insert(0, copy.deepcopy(template_rPr))
-                if not allow_bold and r._r.rPr is not None and r._r.rPr.find(qn("w:b")) is not None:
-                    r.bold = False
+                self._chapter_figure_seq += 1
+                seq_num = self._chapter_figure_seq
+
+            title_part = _CAPTION_PREFIX_RE.sub("", cap_text.strip(), count=1).strip() or cap_text.strip()
+            p.add_run(f"{kind} ")
+            self._append_field(p, "STYLEREF 1 \\s", str(self._current_chapter_num))
+            p.add_run(".")
+            self._append_field(p, f"SEQ {kind} \\* ARABIC \\s 1", str(seq_num))
+            p.add_run(" ")
+            self.add_inline_formatted_runs(p, title_part, allow_bold=True)
+        else:
+            self.add_inline_formatted_runs(p, cap_text, allow_bold=True)
 
     def render_blocks(
         self,
@@ -196,17 +519,39 @@ class BaseDocxBuilder(ABC):
                     candidates, fallback = list_num_styles, "List Number"
                 else:
                     candidates, fallback = list_bul_styles, "List Bullet"
-                style_name = self.resolve_style(candidates)
+                style_name = self.resolve_style(candidates) or fallback
+                restarted_num_id = (
+                    self._create_restarted_num_id(style_name)
+                    if btype in ("numbered_list", "alphabet_list")
+                    else None
+                )
                 for entry in item.get("items", []):
-                    p = self.doc.add_paragraph(style=style_name) if style_name else self.doc.add_paragraph(style=fallback)
+                    try:
+                        p = self.doc.add_paragraph(style=style_name)
+                    except KeyError:
+                        p = self.doc.add_paragraph()
+                    if restarted_num_id:
+                        self._apply_num_id(p, restarted_num_id)
                     self.add_inline_formatted_runs(p, str(entry), allow_bold=False)
             elif btype == "equation":
-                eq_text = item.get("text", "")
-                eq_num = item.get("number", "")
+                eq_text = str(item.get("text", "")).strip()
+                eq_num = str(item.get("number", "")).strip()
                 eq_style = self.resolve_style(["Body Text", "Normal"])
                 p = self.doc.add_paragraph(style=eq_style) if eq_style else self.doc.add_paragraph()
                 p.paragraph_format.left_indent = Cm(1.0)
-                self.add_inline_formatted_runs(p, f"{eq_text}    ({eq_num})" if eq_num else eq_text, allow_bold=False)
+                if eq_num:
+                    sec = self.doc.sections[-1]
+                    printable_w = sec.page_width - sec.left_margin - sec.right_margin
+                    p.paragraph_format.tab_stops.add_tab_stop(printable_w, WD_TAB_ALIGNMENT.RIGHT)
+                latex_body = eq_text
+                if latex_body.startswith("$$") and latex_body.endswith("$$") and len(latex_body) > 4:
+                    latex_body = latex_body[2:-2].strip()
+                elif latex_body.startswith("$") and latex_body.endswith("$") and len(latex_body) > 2:
+                    latex_body = latex_body[1:-1].strip()
+                if latex_body:
+                    p._p.append(latex_to_omml_element(latex_body))
+                if eq_num:
+                    p.add_run(f"\t({eq_num})")
             elif btype == "table":
                 self._render_table_block(item, caption_styles)
             elif btype == "figure":
@@ -228,15 +573,18 @@ class BaseDocxBuilder(ABC):
                         caption_styles,
                     )
 
+    @staticmethod
+    def _set_row_xml_flag(row: object, tag: str) -> None:
+        """Attach a boolean OOXML row property (e.g. w:tblHeader, w:cantSplit) to a table row."""
+        tr_pr = row._tr.get_or_add_trPr()
+        if tr_pr.find(qn(tag)) is None:
+            tr_pr.append(OxmlElement(tag))
+
     def _render_table_block(self, item: dict, caption_styles: list[str]) -> None:
         assert self.doc is not None
         cap = item.get("caption", "")
         if cap:
-            cap_style = self.resolve_style(caption_styles)
-            p = self.doc.add_paragraph(style=cap_style) if cap_style else self.doc.add_paragraph()
-            if not cap_style:
-                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            self.add_inline_formatted_runs(p, cap, allow_bold=(cap_style is None))
+            self._append_caption_paragraph(cap, "Tabel", caption_styles)
 
         headers = item.get("headers", [])
         rows = item.get("rows", [])
@@ -245,19 +593,33 @@ class BaseDocxBuilder(ABC):
             tbl = self.doc.add_table(rows=(1 if headers else 0) + len(rows), cols=cols)
             tbl.style = "Table Grid"
             tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+            tbl.autofit = False
+            col_widths_cm = item.get("col_widths_cm") or []
             hdr_style = self.resolve_style(["Table Column Title"])
             cell_style = self.resolve_style(["Table Content"])
             row_offset = 0
             if headers:
+                self._set_row_xml_flag(tbl.rows[0], "w:tblHeader")
+                self._set_row_xml_flag(tbl.rows[0], "w:cantSplit")
                 for ci, h in enumerate(headers):
-                    cp = tbl.rows[0].cells[ci].paragraphs[0]
+                    cell = tbl.rows[0].cells[ci]
+                    cell.vertical_alignment = WD_ALIGN_VERTICAL.TOP
+                    if ci < len(col_widths_cm):
+                        cell.width = Cm(float(col_widths_cm[ci]))
+                    cp = cell.paragraphs[0]
                     if hdr_style:
                         cp.style = hdr_style
                     self.add_inline_formatted_runs(cp, str(h), allow_bold=(hdr_style is None))
                 row_offset = 1
             for ri, rdata in enumerate(rows):
+                trow = tbl.rows[row_offset + ri]
+                self._set_row_xml_flag(trow, "w:cantSplit")
                 for ci in range(min(cols, len(rdata))):
-                    cp = tbl.rows[row_offset + ri].cells[ci].paragraphs[0]
+                    cell = trow.cells[ci]
+                    cell.vertical_alignment = WD_ALIGN_VERTICAL.TOP
+                    if ci < len(col_widths_cm):
+                        cell.width = Cm(float(col_widths_cm[ci]))
+                    cp = cell.paragraphs[0]
                     if cell_style:
                         cp.style = cell_style
                     self.add_inline_formatted_runs(cp, str(rdata[ci]), allow_bold=False)
@@ -278,11 +640,7 @@ class BaseDocxBuilder(ABC):
 
         cap = item.get("caption", "")
         if cap:
-            cap_style = self.resolve_style(caption_styles)
-            p = self.doc.add_paragraph(style=cap_style) if cap_style else self.doc.add_paragraph()
-            if not cap_style:
-                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            self.add_inline_formatted_runs(p, cap, allow_bold=(cap_style is None))
+            self._append_caption_paragraph(cap, "Gambar", caption_styles)
 
         if item.get("source"):
             sub_style = self.resolve_style(["Sub Caption", "Normal"])
@@ -329,11 +687,16 @@ class AcademicTemplateBuilder(BaseDocxBuilder, ABC):
                     self.set_para_text_preserve_style(p, tahun)
 
     def clear_cached_toc_entries(self) -> None:
-        """Clear stale cached template TOC/TOF/TOL entries before Bab 1 while preserving Word field tags."""
+        """Clear cached template TOC/TOF/TOL entries, repair fldChar bounds, and localize TOC separators."""
         assert self.doc is not None
         body = self.doc.element.body
         toc_styles = {"TOC1", "TOC2", "TOC3", "TableofFigures"}
+        list_sep = _get_list_separator()
         to_remove = []
+
+        def _localize_t_arg(m: re.Match[str]) -> str:
+            inner = m.group(1).replace(",", list_sep).replace(";", list_sep)
+            return f'\\t "{inner}"'
 
         for el in list(body):
             if not el.tag.endswith("}p"):
@@ -343,24 +706,60 @@ class AcademicTemplateBuilder(BaseDocxBuilder, ABC):
             txt = "".join(el.itertext()).strip()
             if st == "Heading1" and self.start_heading_text.upper() in txt.upper():
                 break
-            if st not in toc_styles:
-                continue
 
             instr_txt = "".join(e.text or "" for e in el.findall(".//" + qn("w:instrText")))
-            if "TOC " in instr_txt:
+            if st in toc_styles and "TOC " in instr_txt:
+                localized_instr = re.sub(r'\\t\s+"([^"]+)"', _localize_t_arg, instr_txt).strip()
                 for child in list(el):
-                    if child.tag.endswith("}hyperlink"):
+                    if not child.tag.endswith("}pPr"):
                         el.remove(child)
-                r_el = OxmlElement("w:r")
+
+                r_beg = OxmlElement("w:r")
+                fc_beg = OxmlElement("w:fldChar")
+                fc_beg.set(qn("w:fldCharType"), "begin")
+                fc_beg.set(qn("w:dirty"), "true")
+                r_beg.append(fc_beg)
+                el.append(r_beg)
+
+                r_ins = OxmlElement("w:r")
+                it = OxmlElement("w:instrText")
+                it.set(qn("xml:space"), "preserve")
+                it.text = f" {localized_instr} "
+                r_ins.append(it)
+                el.append(r_ins)
+
+                r_sep = OxmlElement("w:r")
+                fc_sep = OxmlElement("w:fldChar")
+                fc_sep.set(qn("w:fldCharType"), "separate")
+                r_sep.append(fc_sep)
+                el.append(r_sep)
+
+                r_msg = OxmlElement("w:r")
                 rpr_el = OxmlElement("w:rPr")
                 rpr_el.append(OxmlElement("w:i"))
-                r_el.append(rpr_el)
+                r_msg.append(rpr_el)
                 t_el = OxmlElement("w:t")
                 t_el.text = "[Daftar otomatis: buka di Microsoft Word lalu tekan Ctrl+A dan F9 untuk memperbarui]"
-                r_el.append(t_el)
-                el.append(r_el)
-            else:
+                r_msg.append(t_el)
+                el.append(r_msg)
+
+                r_end = OxmlElement("w:r")
+                fc_end = OxmlElement("w:fldChar")
+                fc_end.set(qn("w:fldCharType"), "end")
+                r_end.append(fc_end)
+                el.append(r_end)
+            elif st in toc_styles:
                 to_remove.append(el)
+            else:
+                if not instr_txt:
+                    for r_el in list(el.findall(qn("w:r"))):
+                        fcs = r_el.findall(qn("w:fldChar"))
+                        if not fcs:
+                            continue
+                        for fc in fcs:
+                            r_el.remove(fc)
+                        if not any(not ch.tag.endswith("}rPr") for ch in r_el):
+                            el.remove(r_el)
 
         for el in to_remove:
             body.remove(el)
@@ -447,8 +846,13 @@ class AcademicTemplateBuilder(BaseDocxBuilder, ABC):
 
     @staticmethod
     def _clean_heading_title(title: str) -> str:
-        """Remove accidental manual prefixes like 'BAB 1 ' or '1.1 ' so Word outline numbering isn't doubled."""
-        cleaned = re.sub(r"^\s*(?:BAB\s+\d+\s+|\d+(?:\.\d+)+\s+)", "", str(title), flags=re.IGNORECASE)
+        """Remove accidental manual prefixes like 'BAB 1 ', 'LAMPIRAN A ', or '1.1 '."""
+        cleaned = re.sub(
+            r"^\s*(?:BAB\s+\d+|LAMPIRAN\s+[A-Z0-9]+|\d+(?:\.\d+)+|[A-Z]\.\d+)\s*[:.\-]?\s*",
+            "",
+            str(title),
+            flags=re.IGNORECASE,
+        )
         return cleaned.strip()
 
     def populate_academic_body(self, data: dict) -> None:
@@ -462,7 +866,12 @@ class AcademicTemplateBuilder(BaseDocxBuilder, ABC):
         cap_styles = ["Caption"]
 
         chapters = data.get("chapters") or self.build_default_chapters_from_rdmc(data)
+        self._in_appendix = False
+        self._current_chapter_num = 0
         for chap in chapters:
+            self._current_chapter_num += 1
+            self._chapter_table_seq = 0
+            self._chapter_figure_seq = 0
             chap_title = self._clean_heading_title(chap.get("title", "BAB")).upper()
             self.insert_paragraph(chap_title, ["Heading 1"])
             if chap.get("intro"):
@@ -490,8 +899,25 @@ class AcademicTemplateBuilder(BaseDocxBuilder, ABC):
             p = self.doc.add_paragraph(style=ref_style) if ref_style else self.doc.add_paragraph()
             self.add_inline_formatted_runs(p, ref, allow_bold=False)
 
+        self._in_appendix = True
         for app in data.get("lampiran", []):
-            self.insert_paragraph(app.get("title", "LAMPIRAN").upper(), ["Appendix Heading 1", "Heading 1"])
-            self.render_blocks(app.get("content", []), body_styles, num_styles, bul_styles, cap_styles)
+            app_title = self._clean_heading_title(app.get("title", "LAMPIRAN")).upper() or "LAMPIRAN"
+            self.insert_paragraph(app_title, ["Appendix Heading 1", "Heading 1"])
+            if app.get("content"):
+                self.render_blocks(app["content"], body_styles, num_styles, bul_styles, cap_styles)
+            for sec in app.get("sections", []):
+                self.insert_paragraph(
+                    self._clean_heading_title(sec.get("title", "")),
+                    ["Appendix Heading 2", "Heading 2"],
+                )
+                if sec.get("content"):
+                    self.render_blocks(sec["content"], body_styles, num_styles, bul_styles, cap_styles)
+                for sub in sec.get("subsections", []):
+                    self.insert_paragraph(
+                        self._clean_heading_title(sub.get("title", "")),
+                        ["Appendix Heading 3", "Heading 3"],
+                    )
+                    if sub.get("content"):
+                        self.render_blocks(sub["content"], body_styles, num_styles, bul_styles, cap_styles)
 
         self.enable_update_fields()
