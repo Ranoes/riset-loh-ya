@@ -13,13 +13,85 @@
 
 > ### *"Skripsi masih kosong, Bab 1 masih diawali 'Di era digital saat ini...', dosen pembimbing udah chat 'gimana progresnya?' — **Loh ya, bersiaplah...**"*
 >
-> Dari markas **Kekaisaran Ngawi** sampai pos **Sungut Lele**, **Mas Rusdi** dan **Mas Fuad** sudah bulat: zaman sekarang nulis skripsi nggak boleh ngasal lagi. **Mr. Ironi** pasti geleng-geleng lihat penelitian yang ngakunya pakai angka, tapi variabelnya nyomot kuesioner sembarangan dan alasannya cuma *"belum pernah diteliti"*. Sebelum **Mas Amba** turun tangan ngasih revisi bertubi-tubi, **Riset Loh Ya** bakal ngejaga tulisanmu tetap rapi, masuk akal, dan dicek per baris biar pas bimbingan nggak cuma jawab *"hmm, kayaknya udah aman, Pak"*.
+> Dari markas **Kekaisaran Rongawi** sampai pos **Sungut Lele**, **Mas Rusdi** dan **Mas Fuad** sudah bulat: zaman sekarang nulis skripsi nggak boleh ngasal lagi. **Mr. Ironi** pasti geleng-geleng lihat penelitian yang ngakunya pakai angka, tapi variabelnya nyomot kuesioner sembarangan dan alasannya cuma *"belum pernah diteliti"*. Sebelum **Mas Amba** turun tangan ngasih revisi bertubi-tubi, **Riset Loh Ya** bakal ngejaga tulisanmu tetap rapi, masuk akal, dan dicek per baris biar pas bimbingan nggak cuma jawab *"hmm, kayaknya udah aman, Pak"*.
 
 **Riset Loh Ya** (`riset-loh-ya`) adalah teman kerja di **Antigravity** buat nemenin kamu nulis riset dan skripsi S1 berbasis angka dari nol sampai siap cetak: mulai dari nyari ide topik tanpa bikin mumet, nyusun bab satu per satu pakai persetujuan dulu sebelum lanjut, nyimpen PDF referensi biar nggak hilang, bikin grafik rapi yang bentuknya nggak berubah-ubah, nyiapin kuesioner buat turun ke lapangan, sampai jadi file **Word (`.docx`)** maupun **PDF (LaTeX)** yang bersih.
 
 ---
 
-## Kenapa Harus Pakai? *(Udah Disahkan Dewan Ngawi)*
+## Titah Panglima Kekaisaran Rongawi
+
+<table>
+  <tr>
+    <td align="center" width="38%">
+      <img src="./assets/meme-jendral-rongawi.png" alt="2 Panglima Jendral Kekaisaran Rongawi" width="100%" />
+    </td>
+    <td valign="middle" width="62%">
+      <blockquote>
+        <p><i>"Anjink Go**k! Sulit, ripuh, beban, nggak bisa nulis, plagiat, gagal sempro, responden fiktif, jurnal nggak tembus, nggak jadi lulus, format salah, ukt nunggak."</i></p>
+        <p><i>"Kalian pikir bisa lolos ruang sidang pakai Bab 1 hasil copas dan referensi fiktif? Data ngarang, grafik berubah-ubah, bab loncat-loncat tanpa izin — mau bikin Kekaisaran Rongawi malu?! Kalau nggak mau tumbang di meja penguji, pasang <b>Riset Loh Ya</b> sekarang. Loh ya, bersiaplah..."</i></p>
+        <p>— <b>2 Panglima Jendral Kekaisaran Rongawi (★★★★)</b></p>
+      </blockquote>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Dewan Penasihat Kekaisaran Rongawi
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%">
+      <img src="./assets/meme-letjen-amba.png" alt="Letjen Amba" width="100%" />
+      <br /><br />
+      <b>Letjen Amba (★★★)</b>
+      <br />
+      <sub><i>"Satu baris kalimat nggak nyambung sama rumusan masalah, langsung coret! Revisi lagi sampai valid, nggak ada kompromi di bawah panji Rongawi."</i></sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="./assets/meme-mayjen-fuad.png" alt="Mayjen Fuad" width="100%" />
+      <br /><br />
+      <b>Mayjen Fuad (★★)</b>
+      <br />
+      <sub><i>"Tahap 1 belum di-ACC jangan mimpi loncat ke Bab 3. Urutannya jelas, auditnya beres, baru pasukan maju!"</i></sub>
+    </td>
+    <td align="center" valign="top" width="33%">
+      <img src="./assets/meme-brigjen-derren.png" alt="Brigjen Derren" width="100%" />
+      <br /><br />
+      <b>Brigjen Derren (★)</b>
+      <br />
+      <sub><i>"Data lapangan berantakan, kuesioner asal nyomot, atau PDF referensi hilang? Siap-siap diciduk di pos jaga, bro!"</i></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Warga Kekaisaran Rongawi
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <img src="./assets/meme-aku-riset.png" alt="Warga Aku Riset" width="85%" />
+      <br /><br />
+      <b>Warga "Aku Riset"</b>
+      <br />
+      <sub><i>"Topik udah nemu, folder kerja udah rapi, grafik 300 DPI udah konsisten — aku hadir, aku nyalain laptop, <b>AKU RISET!</b>"</i></sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <img src="./assets/meme-mr-ironi.png" alt="Mr. Ironi" width="85%" />
+      <br /><br />
+      <b>Mr. Ironi</b>
+      <br />
+      <sub><i>"Jangan asal riset! Alasan penelitiannya cuma 'belum pernah diteliti' tapi pas ditanya dosen pembimbing langsung diam seribu bahasa — loh ya, ketahuan!"</i></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Kenapa Harus Pakai? *(Udah Disahkan Dewan Rongawi)*
 
 - **Santai Buat yang Masih Kosong (*3 Jalur Cari Topik*):** Pikiran lagi *blank* kayak Mas Fuad pas ditanya teori? Mulai dari ngobrol santai soal jurusan dan hal yang kamu suka. Udah punya topik tapi datanya belum ada? Langsung dikasih jalan keluar (survei mini, data terbuka, atau uji coba awal) lengkap sama rencana cadangan. Udah pegang data? Langsung gas cek kelayakan.
 - **Dicek Satu per Satu, Nggak Asal Lanjut:** Tiap selesai satu tahap, tulisanmu diperiksa baris demi baris lengkap dengan kutipan buktinya di folder `audit-tahap/`, lalu **berhenti nunggu kamu bilang oke**. *Nggak ada cerita bab meloncat-loncat tanpa izin, loh ya!*
@@ -42,7 +114,7 @@
 
 ## Bentuk Folder Kerja (Otomatis Dibuat `/skripsi-init`)
 
-Bersiaplah punya folder skripsi serapi markas **Dewan Ngawi** dari hari pertama (sudah ada `.gitignore` bawaan juga biar data pribadi responden nggak ikut kepublish ke GitHub):
+Bersiaplah punya folder skripsi serapi markas **Dewan Rongawi** dari hari pertama (sudah ada `.gitignore` bawaan juga biar data pribadi responden nggak ikut kepublish ke GitHub):
 
 ```text
 <folder-skripsi-kamu>/
@@ -163,5 +235,5 @@ pip install -r skills/skripsi-docx/requirements.txt
 ---
 
 <p align="center">
-  <sub><i>"Loh ya, bersiaplah..." — Mas Rusdi udah mulai nulis Bab 1, Mas Fuad udah nyebar kuesioner, kamu kapan? Salam hangat dari Kekaisaran Ngawi.</i></sub>
+  <sub><i>"Loh ya, bersiaplah..." — Mas Rusdi udah mulai nulis Bab 1, Mas Fuad udah nyebar kuesioner, kamu kapan? Salam hangat dari Kekaisaran Rongawi.</i></sub>
 </p>
