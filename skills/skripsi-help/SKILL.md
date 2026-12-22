@@ -34,6 +34,7 @@ When invoked, output a **one-shot, clear, scannable quick reference** in Indones
 - **File fondasi (`/skripsi-init`):** `AGENTS.md` (auto-load tiap chat), `profil-mahasiswa.md` (biodata), `matakuliah.md` (daftar MK yang ditempuh tanpa nilai), `checklist-tahap.md`, `saran-dosen.md`, `kontrak-riset.md`, `bank-referensi.md`, `log-data-hasil.md`, `naskah/bagian-awal.md` & `bab-01..06`, `audit-tahap/` (perbandingan RDMC baris + bukti & Gate ACC per tahap), `referensi/` (PDF asli), `data/` (`mentah/` & `terolah/`), dan `analisis/` (skrip & grafik).
 - **Status Referensi di `bank-referensi.md`:** `DIGUNAKAN` / `TIDAK DIGUNAKAN` (hanya `DIGUNAKAN` masuk Daftar Referensi final) + `SUDAH DIUNDUH` / `BELUM DIUNDUH` (path di `referensi/`).
 - **Plugin `Scientific Literature`:** Dipakai otomatis untuk mencari paper (`literature-search-openalex`/`arxiv`), unduh PDF OA ke `referensi/` (`paper-finder`), bedah PDF (`paper-processing`), dan verifikasi klaim (`citation-checker`). Jika plugin belum terpasang, skill akan mem-prompt pemasangannya lewat Marketplace.
+- **Lapisan *Q1-Rigor, S1-Feasible* (`q1-rigor-s1.md`):** Pelengkap non-overriding agar skripsi S1 setara rigor jurnal Q1 tanpa beban S3 — mencakup **4 pola *gap***, sintesis *concept-centric*, **AVE/CR/HTMT/CMB**, pelaporan ***effect size*** ($R^2, f^2, d, \eta^2, \beta$), *attention check* & anti-CMB survei, abstrak 5-pilar, serta *boundary conditions* & *threats to validity* Bab 5.
 
 ### 3. Peta Kode Checklist RDMC
 - **LB (Latar Belakang):**

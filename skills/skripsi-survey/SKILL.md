@@ -24,6 +24,10 @@ Use this skill during field data collection (`Tahap 5` / pra-survei) to translat
    - Keep printed sheets aligned with actual fieldwork access; if respondents differ in demo/trial exposure (e.g., full trial vs observation vs partial), add a **Bentuk Keterlibatan Demo/Uji Coba** control item in `Profil Responden` (usable for subgroup/sensitivity checks in `M04-02`).
 3. **Optional Respondent Email:**
    - Mark any follow-up email field as optional (`setRequired(false)`) with a concise non-intrusive description (`Tidak wajib`) unless longitudinal follow-up is strictly required.
+4. **Anti-CMB Procedural Controls & *Attention Check*:**
+   - Separate independent-variable (IV) and dependent-variable (DV) items into distinct sections/blocks with neutral transition prompts to reduce *Common Method Bias* (CMB).
+   - State anonymity and non-evaluative framing explicitly (*no right/wrong answers*; responses aggregated).
+   - Include **1–2 neutral *attention-check* items** (e.g., instructing respondents to select a specific scale point) to screen out *straight-lining* or random responses during cleaning; record any excluded responses and reasons in `log-data-hasil.md`.
 
 ## Included Scripts & Resources
 
@@ -48,5 +52,5 @@ Use this skill during field data collection (`Tahap 5` / pra-survei) to translat
    python "<skill_dir>/scripts/build_survey_docx.py" --input <survey_payload.json> --output output/Surat_dan_Kuesioner_Responden.docx
    python "<skill_dir>/scripts/build_booklet_docx.py" --input <booklet_payload.json> --output output/Booklet_Demo_Lipat_1Lembar.docx
    ```
-4. **Generate Form & WA Packet:** Populate `google-form-template.gs` (save into `analisis/`) and provide ready-to-copy WA messages adapted from `wa-templates.md`.
+4. **Generate Form & WA Packet:** Populate `google-form-template.gs` (save into `instrumen/`, or `analisis/` if `instrumen/` does not exist) and provide ready-to-copy WA messages adapted from `wa-templates.md`.
 5. **Verify Output Page Count:** On Windows with Word installed, confirm PDF export or print preview yields **exactly 2 pages** for both `.docx` deliverables before sharing or printing.

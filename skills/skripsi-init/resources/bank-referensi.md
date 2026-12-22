@@ -3,8 +3,8 @@
 Dokumen ini menjadi pusat pelacakan seluruh paper/pustaka yang ditemukan, diunduh ke folder `referensi/`, disintesis untuk Bab 2/Bab 5, dan diformat ke **Daftar Referensi (Adaptasi Harvard-Anglia FILKOM UB v3.0)**.
 
 **Aturan Status:**
-- **Status Pakai:** `DIGUNAKAN` *(disitasi di naskah)* | `TIDAK DIGUNAKAN` *(arsip/cadangan; **tidak boleh** masuk Daftar Referensi akhir)*
-- **Status Unduh:** `SUDAH DIUNDUH` *(ada file di `referensi/`)* | `BELUM DIUNDUH` *(sertakan DOI/URL, atau tandai `Perlu Unduh Manual` bila ber-paywall)*
+- **Status Pakai:** `DIGUNAKAN` *(disitasi di naskah; file berada di `referensi/digunakan/`)* | `TIDAK DIGUNAKAN` *(arsip/cadangan; file berada di `referensi/cadangan/`, **tidak boleh** masuk Daftar Referensi akhir, tetap disimpan untuk jaga-jaga)*
+- **Status Unduh:** `SUDAH DIUNDUH` *(ada file lokal)* | `BELUM DIUNDUH` *(sertakan DOI/URL)* | `PERLU UNDUH MANUAL (PAYWALL)` *(tampilkan tautan `https://doi.org/...` + saran nama file di `referensi/cadangan/` agar user bisa mengunduh legal via akses kampus/perpustakaan)*
 
 ---
 

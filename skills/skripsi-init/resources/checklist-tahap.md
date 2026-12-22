@@ -58,3 +58,13 @@ Setiap tahap **wajib** ditutup dengan 2 gerbang berikut sebelum melanjutkan ke t
   - [ ] Audit bahasa KBBI, ilustrasi (`Tabel/Gambar X.Y`), & tata letak
   - [ ] Simpan `audit-tahap/tahap-09-finalisasi.md` & **Gate ACC User**
 - [ ] **Tahap 10: Uji Plagiasi & Cetak `.docx` / Kompilasi LaTeX PDF** (`< 25%` rata-rata tiap bab, `SB2-08`, `/skripsi-docx` atau `/skripsi-latex`) + simpan `audit-tahap/tahap-10-plagiasi-docx.md` & **Gate ACC User**
+
+---
+
+## Riwayat Versi Naskah & Dokumen
+
+> File utama di `output/` tetap memakai nama stabil terbaru (tidak diubah per versi). Simpan salinan bertanggal di `versi/` (`<Target>_v<X.Y>_<YYYY-MM-DD>.<ext>`). Konvensi versi: `v1.0` = draf ACC tahap, `v1.1` = revisi bimbingan; Git tag *milestone*: `v0.1-praproposal`, `v1.0-proposal`, `v2.0-skripsi`.
+
+| Tanggal | Target / Bab | Versi | Ringkasan Perubahan | Tag Git / Arsip di `versi/` |
+| :--- | :--- | :---: | :--- | :--- |
+| `[YYYY-MM-DD]` | `bab-01` | `v1.0` | Draf awal Bab 1 + ACC Gate Tahap 2 | `bab01-v1.0` / `versi/bab-01_v1.0_[YYYY-MM-DD].md` |

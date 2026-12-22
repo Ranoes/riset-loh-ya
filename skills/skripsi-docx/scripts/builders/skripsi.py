@@ -22,13 +22,21 @@ class SkripsiBuilder(AcademicTemplateBuilder):
         meta = data.get("meta", {})
         approval_mode = meta.get("halaman_persetujuan_atau_pengesahan", "pengesahan").lower()
         judul = meta.get("judul", "JUDUL SKRIPSI").upper()
-        nama = meta.get("nama", "Nama Mahasiswa")
-        nim = meta.get("nim", "123456789")
+        researchers = self._resolve_researchers(meta)
+        nama_inline = ", ".join(r["nama"] for r in researchers)
+        nama_block = "\n".join(r["nama"] for r in researchers) if len(researchers) > 1 else researchers[0]["nama"]
+        nim_block = (
+            "\n".join(f"NIM: {r['nim']}" for r in researchers)
+            if len(researchers) > 1
+            else f"NIM: {researchers[0]['nim']}"
+        )
         gelar = meta.get("gelar", "Sarjana Komputer")
         jurusan = meta.get("jurusan", "Jurusan Sistem Informasi")
         tgl_lulus = meta.get("tanggal_lulus", "[Tanggal Lulus]")
         tgl_dok = meta.get("tanggal_dokumen", "[Kota, Tanggal]")
         email = meta.get("email", "email@student.ub.ac.id")
+        if len(researchers) > 1 and any(r.get("email") for r in researchers):
+            email = ", ".join(r["email"] for r in researchers if r.get("email"))
         p1 = meta.get("pembimbing_1", "Nama Pembimbing 1")
         p2 = meta.get("pembimbing_2", "Nama Pembimbing 2")
         kajur = meta.get("ketua_jurusan", "Nama Ketua Jurusan")
@@ -44,9 +52,9 @@ class SkripsiBuilder(AcademicTemplateBuilder):
             elif idx == 30 and "Sarjana Komputer" in t:
                 self.set_para_text_preserve_style(p, f"memperoleh gelar {gelar}")
             elif idx in (33, 62) and t == "Nama Mahasiswa":
-                self.set_para_text_preserve_style(p, nama)
+                self.set_para_text_preserve_style(p, nama_block)
             elif idx in (34, 63) and t.startswith("NIM:"):
-                self.set_para_text_preserve_style(p, f"NIM: {nim}")
+                self.set_para_text_preserve_style(p, nim_block)
             elif idx == 36 and approval_mode == "persetujuan":
                 self.set_para_text_preserve_style(p, "")
             elif idx == 37:
@@ -75,7 +83,7 @@ class SkripsiBuilder(AcademicTemplateBuilder):
             elif idx == 70 and "email@" in t:
                 self.set_para_text_preserve_style(p, email)
             elif idx == 72:
-                self.set_para_text_preserve_style(p, f"{nama}, {meta.get('judul', 'Judul Skripsi')}")
+                self.set_para_text_preserve_style(p, f"{nama_inline}, {meta.get('judul', 'Judul Skripsi')}")
             elif idx == 73:
                 self.set_para_text_preserve_style(p, f"Pembimbing: {p1} dan {p2}")
             elif idx == 74 and data.get("abstrak_id"):
@@ -90,7 +98,7 @@ class SkripsiBuilder(AcademicTemplateBuilder):
             elif idx == 78 and data.get("kata_kunci_id"):
                 self.set_para_inline_preserve_style(p, f"Kata kunci: {', '.join(data['kata_kunci_id'])}", allow_bold=False)
             elif idx == 80:
-                self.set_para_text_preserve_style(p, f"{nama}, {meta.get('judul_en', meta.get('judul', 'Thesis Title'))}")
+                self.set_para_text_preserve_style(p, f"{nama_inline}, {meta.get('judul_en', meta.get('judul', 'Thesis Title'))}")
             elif idx == 81:
                 self.set_para_text_preserve_style(p, f"Supervisors: {p1} and {p2}")
             elif idx == 82 and data.get("abstrak_en"):

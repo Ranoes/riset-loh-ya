@@ -117,9 +117,17 @@ class PraproposalBuilder(BaseDocxBuilder):
 
     def _build_identity_table(self, meta: dict) -> None:
         assert self.doc is not None
+        researchers = self._resolve_researchers(meta)
+        if len(researchers) == 1:
+            nama_val = researchers[0]["nama"]
+            nim_val = researchers[0]["nim"]
+        else:
+            nama_val = "\n".join(f"{i + 1}. {r['nama']}" for i, r in enumerate(researchers))
+            nim_val = "\n".join(f"{i + 1}. {r['nim']}" for i, r in enumerate(researchers))
+
         id_rows = [
-            ("Nama Mahasiswa", meta.get("nama", "")),
-            ("NIM", meta.get("nim", "")),
+            ("Nama Mahasiswa", nama_val),
+            ("NIM", nim_val),
             ("Jurusan", meta.get("jurusan", "")),
             ("Program Studi", meta.get("prodi", "")),
             ("Keminatan **)", meta.get("konsentrasi", "Non Konsentrasi")),
@@ -186,8 +194,14 @@ class PraproposalBuilder(BaseDocxBuilder):
                     p_img.add_run().add_picture(img_path, width=Cm(10.5))
 
         tgl = meta.get("tanggal_dokumen", "Malang, ................ 2026")
+        researchers = self._resolve_researchers(meta)
+        if len(researchers) == 1:
+            mhs_sig = f"{tgl}\n\n\n\n{researchers[0]['nama']}\nNIM: {researchers[0]['nim']}"
+        else:
+            names_block = "\n\n\n".join(f"{r['nama']}\nNIM: {r['nim']}" for r in researchers)
+            mhs_sig = f"{tgl}\n\n\n{names_block}"
         signatures = [
-            (len(content_rows), "Tanda Tangan Mahasiswa", f"{tgl}\n\n\n\n{meta.get('nama', '[Nama Mahasiswa]')}\nNIM: {meta.get('nim', '[NIM]')}"),
+            (len(content_rows), "Tanda Tangan Mahasiswa", mhs_sig),
             (len(content_rows) + 1, "Tanda Tangan Calon Pembimbing", f"{tgl}\n\n\n\n{meta.get('pembimbing_1', '[Nama Calon Pembimbing]')}\nNIP/NIK: {meta.get('nip_nik_1', '-')}"),
         ]
         for row_idx, label, sig_text in signatures:

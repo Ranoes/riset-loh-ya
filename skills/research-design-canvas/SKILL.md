@@ -16,6 +16,7 @@ Use this skill to help the user draft, audit, or refine a quantitative research 
 
 - **Full rubric, definitions, examples, and checklist codes:** Read [canvas-rubric.md](./references/canvas-rubric.md) before drafting or auditing specific sections.
 - **Additive FILKOM UB v3.0 companion rules (non-overriding):** Read [filkom-companion.md](./references/filkom-companion.md) when mapping the research to FILKOM UB nonimplementatif-analitik field sufficiency indicators, sampling/normality prerequisites, title/abstract rules, formal Indonesian style, or full thesis chapter export (excluding schedule/admin SOPs).
+- **Additive Q1-Rigor, S1-Feasible standards (non-overriding):** Read [q1-rigor-s1.md](./references/q1-rigor-s1.md) for the 4 Q1 *research gap* patterns, *concept-centric* synthesis, modern validity metrics (AVE/CR/HTMT/CMB), *effect size* reporting, *boundary conditions*, *threats to validity*, and 5-pillar abstracts—kept strictly feasible for S1 scope.
 - **Blank fillable worksheet:** Copy [canvas-worksheet.md](./resources/canvas-worksheet.md) into the user's project when starting a new research document.
 
 ## Companion Sub-Skills (`skripsi-*`)
@@ -31,6 +32,7 @@ Standalone focused skills sharing these references can also be invoked directly 
 - `skripsi-export` ([SKILL.md](../skripsi-export/SKILL.md)) — RDMC-to-thesis chapters conversion (Bab 1–6, no schedule).
 - `skripsi-docx` ([SKILL.md](../skripsi-docx/SKILL.md)) — Generate `.docx` files from official templates (`praproposal` SA2-01A, `proposal` v3.0, `skripsi` v3.0, `rdmc` v2) synced with RDMC + Harvard-Anglia.
 - `skripsi-latex` ([SKILL.md](../skripsi-latex/SKILL.md)) — Full control over the FILKOM UB `skripsi-latex` project (`template.tex`, front matter, `babs/1..6*.tex`, `referensi.bib`, `babs/images/`, audit, and `pdflatex`+`bibtex` build).
+- `skripsi-survey` ([SKILL.md](../skripsi-survey/SKILL.md)) — Field-research respondent packet (2-page cover letter + Likert questionnaire, A4 landscape trifold booklet, Google Form `.gs`, and WhatsApp outreach templates).
 - `skripsi-help` ([SKILL.md](../skripsi-help/SKILL.md)) — One-shot quick reference for commands, codes, and red flags.
 
 ## Persistent Context & `Scientific Literature` Plugin Integration

@@ -12,9 +12,12 @@ Catat **hanya angka dan fakta terukur** hasil pengolahan data Anda di sini agar 
 ## 2. Hasil Uji Validitas & Reliabilitas Instrumen (`M03`)
 *(Isi jika menggunakan kuesioner/tes)*
 
-| Variabel / Konstruk | Jumlah Item Awal -> Valid | Rentang r-hitung / Loading | Nilai Reliabilitas (Cronbach's Alpha / CR) | Status |
-| :--- | :---: | :---: | :---: | :---: |
-| ... | ... | ... | ... | ... |
+| Variabel / Konstruk | Jumlah Item Awal -> Valid | Rentang r-hitung / Loading | AVE (≥ 0,50) | HTMT / Validitas Diskriminan | Reliabilitas (Cronbach's α / CR) | Status |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| ... | ... | ... | ... | ... | ... | ... |
+
+- **Uji Common Method Bias (CMB / Full-Collinearity VIF / Harman):** [...]
+- **Hasil Skrining *Attention Check* / *Straight-Lining*:** [...] *(catat jumlah respon gugur & alasannya)*
 
 ## 3. Hasil Uji Prasyarat / Kenormalan (`M05`)
 - **Uji Normalitas (Shapiro-Wilk / Kolmogorov-Smirnov / dll.):** [...]
@@ -29,7 +32,7 @@ Catat **hanya angka dan fakta terukur** hasil pengolahan data Anda di sini agar 
 
 ## 5. Hasil Uji Hipotesis (Statistika Inferensial `M05`)
 
-| Kode Hipotesis | Uji Statistik | Nilai Statistik Uji | *p-value* / Sig. | *Effect Size* / R² (jika ada) | Keputusan ($H_0$ Ditolak / Gagal Ditolak) | Ringkasan Makna |
+| Kode Hipotesis | Uji Statistik | Nilai Statistik Uji | *p-value* / Sig. | Arah & *Effect Size* ($R^2$ / $f^2$ / $d$ / $\eta^2$ / $\beta$) | Keputusan ($H_0$ Ditolak / Gagal Ditolak) | Ringkasan Makna |
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | `H1` | ... | ... | ... | ... | ... | ... |
 
@@ -44,3 +47,13 @@ Catat **hanya angka dan fakta terukur** hasil pengolahan data Anda di sini agar 
 - **Fakta Observasi 1 (terkait RM1 / H1):** [...]
 - **Fakta Observasi 2 (terkait anomali/distribusi/outlier/perilaku subjek saat eksperimen):** [...]
 - **Fakta Konteks/Lingkungan Pengambilan Data:** [...]
+
+## 8. Uji Sensitivitas / Subgrup, *Boundary Conditions*, & *Threats to Validity* (Bahan Baku Bab 5 & Bab 6)
+- **Uji Sensitivitas / Subgrup *(opsional, selaras `M04-02` / ablation sederhana)*:** [...]
+- **Kondisi Batas (*Boundary Conditions*):** [...] *(pada kondisi/unit/periode apa temuan berlaku kuat vs. melemah)*
+- **Ancaman Validitas (*Threats to Validity*):**
+  - *Internal:* [...]
+  - *Eksternal:* [...]
+  - *Konstruk:* [...]
+- **Pemetaan 1-ke-1 Keterbatasan -> Saran Penelitian Lanjutan (Bab 6):**
+  - Keterbatasan 1: [...] -> Saran 1: [...]

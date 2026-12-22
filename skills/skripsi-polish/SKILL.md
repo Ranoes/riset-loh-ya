@@ -15,12 +15,13 @@ Use this skill to proofread and polish thesis text against **FILKOM UB v3.0** wr
 
 Read sections 3 and 4 before auditing or editing:
 - [filkom-companion.md](../research-design-canvas/references/filkom-companion.md)
+- [q1-rigor-s1.md](../research-design-canvas/references/q1-rigor-s1.md) (two-part colon title pattern & 5-pillar Q1 abstract)
 
 ## Polishing Checklist
 
 1. **Title & Abstract (`3.3.2`, `3.3.6`):**
-   - **Title:** Check length (recommended 10–15 words; suggest subtitle if too long), clarity of variables/object/goal, and remove math formulas or indexing-hostile symbols.
-   - **Abstract (ID & EN):** Check word count (200–300 words), presence of all 4 parts (why/problem, methodology, key results, discussion/conclusion), absence of prohibited elements (overlong background, citations, incomplete sentences, unexplained jargon, tables/figures, excessive numbers, formulas), and 5–7 keywords ordered by relevance.
+   - **Title:** Check length (recommended 10–15 words; suggest two-part colon `:` pattern *Konsep/Fenomena: Sudut Mekanisme atau Metode* if long/unclear), clarity of variables/object/goal, and remove math formulas or indexing-hostile symbols.
+   - **Abstract (ID & EN):** Check word count (200–300 words), presence of all **5 Q1 pillars** (**Context** -> **Tension/Gap** -> **Method & Sample** -> **Key Results + Effect Magnitude** -> **Implications**), absence of prohibited elements (overlong background, citations, incomplete sentences, unexplained jargon, tables/figures, excessive raw numbers, formulas), and 5–7 keywords ordered by relevance.
 2. **Formal Indonesian & Common Errors (`3.7`, `3.6.2`):**
    - Separate prepositions `di`, `ke`, `dari` from following nouns (e.g., `di atas`, not `diatas`), unlike prefixes (`dilakukan`, `kepada`, `daripada`).
    - Italicize foreign/scientific terms not yet absorbed into KBBI (e.g., *software engineering*), **except** product/brand names (e.g., Android, Microsoft stay upright and capitalized).

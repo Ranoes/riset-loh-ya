@@ -17,6 +17,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm
 
+from .chart import ChartRenderer
 from .diagram import DiagramRenderer
 from .omml import latex_to_omml_element
 
@@ -97,6 +98,7 @@ class BaseDocxBuilder(ABC):
         self.doc: docx.Document | None = None
         self.warnings: list[str] = []
         self.diagram_renderer = DiagramRenderer(warnings=self.warnings)
+        self.chart_renderer = ChartRenderer(warnings=self.warnings)
         self._diagram_dir: str = ""
         self._current_chapter_num: int = 0
         self._chapter_table_seq: int = 0
@@ -144,6 +146,31 @@ class BaseDocxBuilder(ABC):
             self.doc.save(output_path)
         self._diagram_dir = ""
         return self.warnings
+
+    @staticmethod
+    def _resolve_researchers(meta: dict) -> list[dict[str, str]]:
+        """Return 1 researcher (default solo) or multiple researchers when meta['peneliti'] is provided."""
+        raw = meta.get("peneliti")
+        if isinstance(raw, list) and raw:
+            out: list[dict[str, str]] = []
+            for entry in raw:
+                if isinstance(entry, dict) and (entry.get("nama") or entry.get("nim")):
+                    out.append(
+                        {
+                            "nama": str(entry.get("nama", "Nama Mahasiswa")).strip(),
+                            "nim": str(entry.get("nim", "-")).strip(),
+                            "email": str(entry.get("email", "")).strip(),
+                        }
+                    )
+            if out:
+                return out
+        return [
+            {
+                "nama": str(meta.get("nama", "Nama Mahasiswa")).strip(),
+                "nim": str(meta.get("nim", "123456789")).strip(),
+                "email": str(meta.get("email", "")).strip(),
+            }
+        ]
 
     @staticmethod
     def set_para_text_preserve_style(para, text: str) -> None:
@@ -572,6 +599,22 @@ class BaseDocxBuilder(ABC):
                         },
                         caption_styles,
                     )
+            elif btype == "chart":
+                png_path = self.chart_renderer.render(
+                    item,
+                    self._diagram_dir or tempfile.gettempdir(),
+                    name_hint=item.get("kind", "chart"),
+                )
+                if png_path:
+                    self._render_figure_block(
+                        {
+                            "path": png_path,
+                            "caption": item.get("caption", ""),
+                            "source": item.get("source", ""),
+                            "width_cm": item.get("width_cm", 12.5),
+                        },
+                        caption_styles,
+                    )
 
     @staticmethod
     def _set_row_xml_flag(row: object, tag: str) -> None:
@@ -659,12 +702,15 @@ class AcademicTemplateBuilder(BaseDocxBuilder, ABC):
         assert self.doc is not None
         meta = data.get("meta", {})
         title = meta.get("judul", "JUDUL PROPOSAL SKRIPSI" if self.is_proposal else "JUDUL SKRIPSI")
-        nama = meta.get("nama", "Nama Mahasiswa")
-        nim = meta.get("nim", "123456789")
+        researchers = self._resolve_researchers(meta)
         prodi = meta.get("prodi", "Program Studi Sistem Informasi")
         jurusan = meta.get("jurusan", "Jurusan Sistem Informasi")
         tahun = str(meta.get("tahun", "2026"))
         gelar = meta.get("gelar", "Sarjana Komputer")
+
+        nama_para = None
+        nim_para = None
+        blank_author_paras = []
 
         for p in self.doc.paragraphs[:26]:
             st = p.style.name if p.style else ""
@@ -675,9 +721,13 @@ class AcademicTemplateBuilder(BaseDocxBuilder, ABC):
                 self.set_para_text_preserve_style(p, f"Untuk memenuhi sebagian persyaratan memperoleh gelar {gelar}")
             elif st == "Author":
                 if t == "Nama Mahasiswa":
-                    self.set_para_text_preserve_style(p, nama)
+                    nama_para = p
+                    self.set_para_text_preserve_style(p, researchers[0]["nama"])
                 elif t.startswith("NIM:"):
-                    self.set_para_text_preserve_style(p, f"NIM: {nim}")
+                    nim_para = p
+                    self.set_para_text_preserve_style(p, f"NIM: {researchers[0]['nim']}")
+                elif t == "" and nim_para is not None:
+                    blank_author_paras.append(p)
             elif st == "Institution":
                 if t == "NAMA PROGRAM STUDI":
                     self.set_para_text_preserve_style(p, prodi.upper())
@@ -685,6 +735,29 @@ class AcademicTemplateBuilder(BaseDocxBuilder, ABC):
                     self.set_para_text_preserve_style(p, jurusan.upper())
                 elif t == "TAHUN":
                     self.set_para_text_preserve_style(p, tahun)
+
+        if len(researchers) > 1 and nim_para is not None:
+            author_style = nim_para.style.name if nim_para.style else "Author"
+            nama_rPr = copy.deepcopy(nama_para.runs[0]._r.rPr) if nama_para and nama_para.runs and nama_para.runs[0]._r.rPr is not None else None
+            nim_rPr = copy.deepcopy(nim_para.runs[0]._r.rPr) if nim_para.runs and nim_para.runs[0]._r.rPr is not None else None
+            anchor = nim_para
+            for person in researchers[1:]:
+                p_name = self.insert_paragraph_after(anchor, style_name=author_style)
+                r_name = p_name.add_run(person["nama"])
+                if nama_rPr is not None:
+                    r_name._r.insert(0, copy.deepcopy(nama_rPr))
+                p_nim = self.insert_paragraph_after(p_name, style_name=author_style)
+                r_nim = p_nim.add_run(f"NIM: {person['nim']}")
+                if nim_rPr is not None:
+                    r_nim._r.insert(0, copy.deepcopy(nim_rPr))
+                anchor = p_nim
+
+            # Trim matching blank Author spacers so the cover stays cleanly on Page 1
+            trim_count = min(len(blank_author_paras), 2 * (len(researchers) - 1))
+            for bp in blank_author_paras[:trim_count]:
+                parent = bp._p.getparent()
+                if parent is not None:
+                    parent.remove(bp._p)
 
     def clear_cached_toc_entries(self) -> None:
         """Clear cached template TOC/TOF/TOL entries, repair fldChar bounds, and localize TOC separators."""

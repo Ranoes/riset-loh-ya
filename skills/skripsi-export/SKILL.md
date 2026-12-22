@@ -16,6 +16,7 @@ Use this skill **after** the user's RDMC sections (`KLB`, `KLR`, `M01`–`M05`, 
 Read before generating chapters or outlines:
 - [canvas-rubric.md](../research-design-canvas/references/canvas-rubric.md)
 - Section 5 in [filkom-companion.md](../research-design-canvas/references/filkom-companion.md)
+- [q1-rigor-s1.md](../research-design-canvas/references/q1-rigor-s1.md) (additive Q1-rigor, S1-feasible standards)
 
 ## Conversion Workflow
 
@@ -30,20 +31,20 @@ Read before generating chapters or outlines:
    - `1.5 Sistematika Pembahasan`: Write concise chapter-by-chapter overview.
    - *(Tip: After exporting markdown chapters, use `/skripsi-latex` to sync into `skripsi-latex/babs/*.tex` and compile PDF, or `/skripsi-docx` to generate official `.docx` files for `praproposal`, `proposal`, `skripsi`, or `rdmc`.)*
 3. **Map to Bab 2: Landasan Kepustakaan:**
-   - Reorganize `KLR` (`LR01`–`LR06`) into thematic subsections (prior research synthesis proving gap + theoretical framework defining variables and why relationships are hypothesized).
+   - Reorganize `KLR` (`LR01`–`LR06`) into thematic, ***concept-centric*** subsections (synthesizing prior research across dimensions/themes to prove the Q1 gap pattern + explicit theory-to-hypothesis bridge explaining *why* relationships are hypothesized—never *author-centric* paper-by-paper summaries).
    - Ensure no subsection has only a single sentence or single paragraph.
 4. **Map to Bab 3: Metodologi Penelitian (No Schedule):**
-   - Structure `M01`–`M05` plus FILKOM Nonimplementatif-Analitik additions: research type, operational variables & score types, hypothesis model & $H_0$/$H_a$, instruments & validity/reliability, sampling & repeatable data collection + confounding variables, preprocessing + normality/assumption checks + inferential statistical tests.
+   - Structure `M01`–`M05` plus FILKOM Nonimplementatif-Analitik additions: research type, operational variables & score types, hypothesis model & $H_0$/$H_a$, instruments & validity/reliability (including **AVE, CR, HTMT**, and **CMB/VIF** check plans for multi-item / SEM / PLS-SEM surveys), sampling & repeatable data collection + confounding variables (plus optional sensitivity/subgroup check), preprocessing + normality/assumption checks + inferential statistical tests with planned **effect-size metrics** ($R^2, f^2$, Cohen's $d$, $\eta^2$, $\beta$).
    - Ensure Bab 3 describes *how* and *why* the research is conducted—never actual collected results.
    - **Do NOT include Jadwal Penelitian.**
 5. **Prepare Bab 4–Penutup Structure (If requested for full thesis):**
    - **Bab 4 Hasil:** Ground all numbers strictly in `log-data-hasil.md` (or attached data & Q&A PDF) and include:
      1. Complete descriptive statistics table of collected data (processed tables, not raw dumps).
-     2. Data analysis answering each research question (assumption/normality tests + inferential tests per `M05`).
-     3. Interpretation of analysis results directly answering the research questions.
+     2. Data analysis answering each research question (assumption/normality tests + inferential tests per `M05`, reporting **direction/*sign*, magnitude, and effect size** such as $R^2, f^2$, Cohen's $d$, $\eta^2$, $\beta$ alongside $p$-value, plus optional sensitivity/subgroup checks).
+     3. Interpretation of analysis results directly answering the research questions (including non-significant or unexpected results).
      4. Mandatory statistical plot matched to test type: **boxplot** comparing groups (for *uji beda*), **correlation map** (for *uji korelasi*), or **linear/regression model plot** (for *uji pengaruh*).
-   - **Bab 5 Pembahasan:** Explain **why** the results in (2) and (3) occurred strictly from **empirical data and field/experiment observation facts** (triangulated with Bab 2 literature)—**never** personal researcher opinion and **never** circular reasoning (restating that the result occurred simply because the statistical test said so).
-   - **Bab Penutup (`Kesimpulan` & `Saran` separated):** `Kesimpulan` directly answers `1.2 Rumusan Masalah` without introducing new information; `Saran` covers concrete method/instrument/sample extensions.
+   - **Bab 5 Pembahasan:** Explain **why** the results in (2) and (3)—including any non-significant/unexpected findings—occurred strictly from **empirical data and field/experiment observation facts** (triangulated with Bab 2 literature)—**never** personal researcher opinion and **never** circular reasoning (restating that the result occurred simply because the statistical test said so). Explicitly separate **Implikasi Teoretis** vs. **Implikasi Praktis/Manajerial**, and document **Kondisi Batas (*Boundary Conditions*)** and **Ancaman Validitas (*Threats to Validity*: Internal, Eksternal, Konstruk)**.
+   - **Bab Penutup (`Kesimpulan` & `Saran` separated):** `Kesimpulan` directly answers `1.2 Rumusan Masalah` without introducing new information; `Saran` maps **1-to-1** to the specific limitations/threats to validity identified in Bab 5 (method/instrument/sample extensions—avoid generic *"tambah responden"* advice).
    - **Daftar Referensi:** Alphabetical Harvard-Anglia list (`RF`) containing **only** entries marked `DIGUNAKAN` in `bank-referensi.md`.
 6. **Optional Direct Sync to `skripsi-latex/`:**
    - If `skripsi-latex/` exists in the workspace (or the user asks to write directly to LaTeX), invoke `/skripsi-latex` (`latex_tool.py sync-chapter` / `sync-all` or direct `.tex` edits) to populate `babs/1-pendahuluan.tex`..`6-penutup.tex`, `abstrak.tex`/`abstract.tex`, and `referensi.bib` while keeping `babs/1-pendahuluan.tex`'s Arabic page numbering header intact and avoiding `\subsubsection`.

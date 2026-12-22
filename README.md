@@ -1,36 +1,129 @@
-# Riset Loh Ya (`riset-loh-ya`)
+<p align="center">
+  <img src="./assets/banner.png" alt="Riset Loh Ya Banner" width="100%" />
+</p>
 
-Plugin **Antigravity** untuk mendampingi penyusunan riset dan skripsi kuantitatif S1 secara terstruktur—mulai dari validasi topik, perancangan latar belakang–tinjauan pustaka–metodologi bertahap dengan **gerbang persetujuan (*approval gate*)** dan log audit berbasis bukti (`audit-tahap/`), paket survei lapangan, paritas sitasi **Harvard-Anglia**, hingga dokumen **`.docx`** dan **LaTeX PDF** siap cetak.
-
----
-
-## Alur Kerja Ringkas
-
-1. **Inisialisasi & Topik:** `/skripsi-init` menyiapkan struktur berkas kerja persisten (`naskah/`, `audit-tahap/`, `referensi/`, `data/`, `analisis/`), lalu `/skripsi-topic` memvalidasi topik, variabel, dan instrumen kuantitatif.
-2. **Desain & Penulisan Bertahap:** `/research-design-canvas` menyusun blok Latar Belakang, Tinjauan Pustaka, dan Metodologi secara bertahap dengan kontrol kualitas lewat `/skripsi-audit`, `/skripsi-cite`, `/skripsi-paraphrase`, `/skripsi-polish`, dan `/skripsi-humanize`.
-3. **Pengumpulan Data:** `/skripsi-survey` menyiapkan surat pengantar, kuesioner bebas jargon, booklet uji coba, dan skrip Google Form.
-4. **Kompilasi Naskah Akhir:** `/skripsi-export` menyatukan draf Bab 1–6 (Markdown atau LaTeX), lalu `/skripsi-docx` atau `/skripsi-latex` menghasilkan dokumen final.
+<p align="center">
+  <img src="https://img.shields.io/badge/Skill-13%20Modul-1F4E79?style=for-the-badge" alt="13 Modul" />
+  <img src="https://img.shields.io/badge/Mode-Sendiri%20%26%20Bareng%20Tim-2E75B6?style=for-the-badge" alt="Sendiri & Bareng Tim" />
+  <img src="https://img.shields.io/badge/Grafik-Tajam%20%26%20Konsisten-C55A11?style=for-the-badge" alt="Grafik Tajam & Konsisten" />
+  <img src="https://img.shields.io/badge/Output-Word%20%26%20PDF%20LaTeX-548235?style=for-the-badge" alt="Word & PDF LaTeX" />
+</p>
 
 ---
 
-## Instalasi
+> ### *"Skripsi masih kosong, Bab 1 masih diawali 'Di era digital saat ini...', dosen pembimbing udah chat 'gimana progresnya?' — **Loh ya, bersiaplah...**"*
+>
+> Dari markas **Kekaisaran Ngawi** sampai pos **Sungut Lele**, **Mas Rusdi** dan **Mas Fuad** sudah bulat: zaman sekarang nulis skripsi nggak boleh ngasal lagi. **Mr. Ironi** pasti geleng-geleng lihat penelitian yang ngakunya pakai angka, tapi variabelnya nyomot kuesioner sembarangan dan alasannya cuma *"belum pernah diteliti"*. Sebelum **Mas Amba** turun tangan ngasih revisi bertubi-tubi, **Riset Loh Ya** bakal ngejaga tulisanmu tetap rapi, masuk akal, dan dicek per baris biar pas bimbingan nggak cuma jawab *"hmm, kayaknya udah aman, Pak"*.
 
-### Opsi 1 — Instalasi Global via `agy`
+**Riset Loh Ya** (`riset-loh-ya`) adalah teman kerja di **Antigravity** buat nemenin kamu nulis riset dan skripsi S1 berbasis angka dari nol sampai siap cetak: mulai dari nyari ide topik tanpa bikin mumet, nyusun bab satu per satu pakai persetujuan dulu sebelum lanjut, nyimpen PDF referensi biar nggak hilang, bikin grafik rapi yang bentuknya nggak berubah-ubah, nyiapin kuesioner buat turun ke lapangan, sampai jadi file **Word (`.docx`)** maupun **PDF (LaTeX)** yang bersih.
+
+---
+
+## Kenapa Harus Pakai? *(Udah Disahkan Dewan Ngawi)*
+
+- **Santai Buat yang Masih Kosong (*3 Jalur Cari Topik*):** Pikiran lagi *blank* kayak Mas Fuad pas ditanya teori? Mulai dari ngobrol santai soal jurusan dan hal yang kamu suka. Udah punya topik tapi datanya belum ada? Langsung dikasih jalan keluar (survei mini, data terbuka, atau uji coba awal) lengkap sama rencana cadangan. Udah pegang data? Langsung gas cek kelayakan.
+- **Dicek Satu per Satu, Nggak Asal Lanjut:** Tiap selesai satu tahap, tulisanmu diperiksa baris demi baris lengkap dengan kutipan buktinya di folder `audit-tahap/`, lalu **berhenti nunggu kamu bilang oke**. *Nggak ada cerita bab meloncat-loncat tanpa izin, loh ya!*
+- **Niat Seperti Jurnal Bagus, Tapi Tetap Masuk Akal Buat S1:** Nggak bikin **Mr. Ironi** ketawa — tinjauan pustaka dirangkai per topik (bukan copas ringkasan satu per satu), celah penelitiannya jelas, uji validitas & pengaruh angka dibahas tuntas (bukan cuma *"signifikan"* doang), kuesioner punya pertanyaan jebakan ringan buat nyaring jawaban asal-asalan, dan pembahasan fokus ngejelasin *kenapa* hasilnya begitu. Tenang, nggak disuruh bikin riset berat sekelas doktor kok — **Si Imut** juga bakal sanggup.
+- **Folder Referensi Anti-Nyasar:** Paper gratis yang berhasil diunduh otomatis masuk ke `referensi/cadangan/`. Begitu dipakai di tulisan, otomatis pindah ke `referensi/digunakan/`. Nanti batal dipakai karena revisi Mas Amba? Balik lagi ke `cadangan/`, nggak bakal dihapus! Kalau kena kunci berbayar (*paywall*), kamu langsung dikasih **link DOI resmi** buat diunduh legal lewat kampus.
+- **Nggak Ada Lagi File `FINAL_FIX_BENERAN`:** File utama di `output/` tetap pakai nama rapi yang sama (selalu versi terbaru), sedangkan simpanan lama bertanggal ditaruh terpisah di folder `versi/` (contoh: `Proposal_v1.0_2027-01-15.docx`). Selamat tinggal `skripsi_revisi_mas_rusdi_FINAL_FIX2_fix_banget.docx`.
+- **Mau Nulis Sendiri atau Bareng Skuad? Aman!** Default-nya buat penelitian sendiri. Kalau lagi satu tim bareng 2–3 orang (misalnya skuad **Mas Rusdi, Mas Fuad, dan Mas Amba**), tinggal isi tabel tim opsional — otomatis dibagi adil (1 orang pegang 1 rumusan masalah + 1 tugas pendukung) dan sampul Word-nya langsung muat banyak nama rapi di halaman pertama.
+
+---
+
+## Contoh Grafik dari Data Kamu (Selalu Konsisten!)
+
+> Pakai satu gaya warna & huruf yang enak dilihat dan ramah mata. **Data yang sama selalu ngeluarin gambar yang sama persis** setiap kali dibuat ulang — nggak ada drama grafik tiba-tiba geser warna atau ukuran pas dicetak. Mendukung 6 jenis grafik: **boxplot**, **peta korelasi**, **garis regresi**, **diagram batang**, **histogram**, dan **sebaran Likert**.
+
+<p align="center">
+  <img src="./assets/preview-chart.png" alt="Contoh Grafik Regresi Riset Loh Ya" width="75%" />
+</p>
+
+---
+
+## Bentuk Folder Kerja (Otomatis Dibuat `/skripsi-init`)
+
+Bersiaplah punya folder skripsi serapi markas **Dewan Ngawi** dari hari pertama (sudah ada `.gitignore` bawaan juga biar data pribadi responden nggak ikut kepublish ke GitHub):
+
+```text
+<folder-skripsi-kamu>/
+├── .gitignore                       # Menjaga file sampah & menyembunyikan data mentah responden
+├── AGENTS.md                        # Catatan aturan yang otomatis terbaca tiap buka chat baru
+├── profil-mahasiswa.md              # Biodata sendiri (default) + tabel tim kalau bareng teman
+├── matakuliah.md                    # Daftar mata kuliah yang pernah diambil (tanpa nilai/IPK)
+├── checklist-tahap.md               # Daftar centang Tahap 1–10 & tabel riwayat versi
+├── saran-dosen.md                   # Catatan masukan dari dosen pembimbing
+├── kontrak-riset.md                 # Kesepakatan inti riset (masalah, variabel, hipotesis, cara uji)
+├── bank-referensi.md                # Daftar paper dipakai/cadangan, link DOI, & daftar pustaka
+├── log-data-hasil.md                # Catatan angka asli hasil olah data & temuan lapangan
+│
+├── naskah/                          # Draf tulisan per bab (ada info versi & tanggal di atas)
+│   ├── bagian-awal.md               # Judul, Abstrak Indonesia/Inggris, Kata Kunci
+│   ├── bab-01-pendahuluan.md
+│   ├── bab-02-landasan-kepustakaan.md
+│   ├── bab-03-metodologi.md
+│   ├── bab-04-hasil.md
+│   ├── bab-05-pembahasan.md
+│   └── bab-06-penutup.md
+│
+├── referensi/                       # Semua file PDF paper (nggak pernah dihapus!)
+│   ├── digunakan/                   # PDF yang beneran dikutip di tulisan
+│   └── cadangan/                    # PDF baru / unduhan manual / bekas pakai buat jaga-jaga
+│
+├── instrumen/                       # Perlengkapan lapangan (surat, kuesioner, booklet, Google Form, WA)
+│
+├── data/
+│   ├── pra-riset/                   # Bukti awal masalah (survei mini, catatan wawancara awal)
+│   ├── mentah/                      # Data asli dari lapangan (disembunyikan dari Git biar aman)
+│   └── terolah/                     # Data yang sudah bersih & siap dihitung
+│
+├── analisis/                        # File hitung-hitungan & catatan olah data
+│   └── gambar/                      # Semua grafik Bab 4 yang sudah jadi
+│
+├── audit-tahap/                     # Hasil pemeriksaan per tahap (ada bukti kutipan & baris)
+├── output/                          # File utama TERBARU siap kumpul (nama file tetap sama)
+└── versi/                           # Arsip versi lama bertanggal (biar gampang dibuka lagi)
+```
+
+---
+
+## Daftar 13 Perintah yang Bisa Kamu Panggil
+
+| Perintah | Kapan Dipakai | Buat Apa? |
+| :--- | :--- | :--- |
+| `/skripsi-init` | Baru banget mulai | Bikin semua folder, catatan kerja, dan aturan dasar otomatis. |
+| `/skripsi-topic` | Bingung / cek topik | Bantu cari ide (meski masih *blank* total!), atur cari data kalau belum punya, bandingkan 3 pilihan, dan tes kelayakan. |
+| `/research-design-canvas` | Ngerancang isi riset | Nuntun nulis Latar Belakang, Tinjauan Pustaka, dan Metodologi satu per satu sampai beres. |
+| `/skripsi-audit` | Mau ngecek draf | Meriksa kelengkapan & alur tulisan baris demi baris, cek angka pendukung, dan nyimpen laporannya di `audit-tahap/`. |
+| `/skripsi-cite` | Beresin sitasi & PDF | Rapihin daftar pustaka gaya Harvard-Anglia, cari & unduh PDF gratis, kasih link DOI kalau berbayar, serta pisah folder `digunakan/` vs `cadangan/`. |
+| `/skripsi-paraphrase` | Biar lolos cek plagiasi | Nulis ulang kalimat dari sumber bacaan dengan bahasa sendiri tanpa ngubah makna (`< 25%`). |
+| `/skripsi-polish` | Rapihin bahasa & judul | Cek ejaan baku, istilah asing miring, judul, abstrak 5 poin, tabel, gambar, dan rumus. |
+| `/skripsi-humanize` | Biar nggak kaku kayak bot | Bikin kalimat mengalir natural kayak tulisan mahasiswa asli tanpa ngerusak data dan sitasi. |
+| `/skripsi-export` | Gabungin jadi bab utuh | Nyusun semua rancangan dan hasil olah data ke struktur Bab 1 sampai Bab 6. |
+| `/skripsi-docx` | Bikin file Word `.docx` | Cetak dokumen Word rapi (Praproposal, Proposal, Skripsi, Ringkasan) lengkap sama rumus rapi, link bisa diklik, daftar isi otomatis, grafik, dan mode tim. |
+| `/skripsi-latex` | Bikin PDF lewat LaTeX | Ngerjain sinkronisasi judul, Bab 1–6, daftar pustaka, gambar, cek error, sampai cetak PDF. |
+| `/skripsi-survey` | Mau sebar kuesioner | Bikin surat pengantar + kuesioner 2 halaman, booklet lipat 3, skrip Google Form, dan draf pesan WhatsApp. |
+| `/skripsi-help` | Lupa mau ketik apa | Nampilin panduan singkat biar nggak bingung di tengah jalan. |
+
+---
+
+## Cara Pasang
+
+### Cara 1 — Pasang Global (Bisa Dipakai di Semua Folder)
 
 ```powershell
-# Install langsung dari GitHub
+# Pasang langsung dari GitHub
 agy plugin install https://github.com/Ranoes/riset-loh-ya
 
-# Atau validasi & aktifkan dari direktori lokal
+# Atau cek & nyalakan dari folder lokal
 agy plugin validate . --strict
 agy plugin enable riset-loh-ya
 ```
 
-> Setelah instalasi, *restart* Antigravity / `agy` agar seluruh 13 skill aktif secara global.
+> Tutup dan buka lagi Antigravity / `agy` setelah memasang biar ke-13 perintah di atas langsung muncul.
 
-### Opsi 2 — Penghubungan di Level Workspace
+### Cara 2 — Hubungkan di Satu Folder Kerja Saja
 
-Jika `riset-loh-ya/` diletakkan berdampingan dengan folder proyek riset atau `skripsi-latex/` dalam satu workspace, tambahkan `.agents/skills.json` pada root workspace:
+Taruh folder `riset-loh-ya/` bersebelahan dengan folder skripsimu, lalu buat file `.agents/skills.json` di folder utama:
 
 ```json
 {
@@ -40,77 +133,35 @@ Jika `riset-loh-ya/` diletakkan berdampingan dengan folder proyek riset atau `sk
 }
 ```
 
-Seluruh skill akan otomatis terbaca oleh Antigravity tanpa instalasi global.
-
 ---
 
-## Daftar Skill (`13 Skills`)
+## Yang Perlu Disiapkan Biar Fitur Jalan Maksimal
 
-| Perintah | Peran |
-| :--- | :--- |
-| `/skripsi-init` | Menginisialisasi ruang kerja persisten (`AGENTS.md`, `profil-mahasiswa.md`, `matakuliah.md`, `checklist-tahap.md`, `kontrak-riset.md`, `bank-referensi.md`, `log-data-hasil.md`, dan folder kerja). |
-| `/skripsi-topic` | Menelusuri dan memvalidasi topik kuantitatif, dukungan mata kuliah pilihan, variabel, serta instrumen pengukuran. |
-| `/research-design-canvas` | Orkestrator penyusunan bertahap Latar Belakang, Tinjauan Pustaka, dan Metodologi dengan gerbang persetujuan per tahap. |
-| `/skripsi-audit` | Mengaudit kesesuaian logis antarbagian, validasi instrumen/uji statistik, standar empiris Bab 4–5, serta menyimpan bukti baris ke `audit-tahap/`. |
-| `/skripsi-cite` | Menjaga paritas 1-ke-1 antara sitasi di naskah, status `bank-referensi.md`, `referensi.bib`, dan daftar referensi **Harvard-Anglia**. |
-| `/skripsi-paraphrase` | Melakukan parafrase struktural berbasis ide dan sintesis multi-referensi untuk menjaga tingkat kemiripan teks `< 25%`. |
-| `/skripsi-polish` | Menyunting tata tulis ilmiah KBBI baku, judul, abstrak, tabel, gambar, persamaan, dan kerapian format naskah (Markdown & LaTeX). |
-| `/skripsi-humanize` | Menghaluskan diksi agar lebih alami dan bebas pola kalimat robotik tanpa merusak sintaks LaTeX maupun akurasi data. |
-| `/skripsi-export` | Mengonversi rancangan desain riset menjadi struktur utuh Bab 1–6 (Markdown maupun proyek `skripsi-latex`). |
-| `/skripsi-docx` | Generator `.docx` berorientasi objek (Praproposal, Proposal, Skripsi Final, dan Kanvas Riset) dengan native equation OMML, hyperlink, caption otomatis, & diagram. |
-| `/skripsi-latex` | Pengendali penuh proyek LaTeX (`template.tex`, `babs/*.tex`, `referensi.bib`, diagram `babs/images/`, audit, & kompilasi PDF `pdflatex` + `bibtex`). |
-| `/skripsi-survey` | Menyusun paket lapangan responden: surat pengantar + kuesioner 2 halaman, booklet lipat 3 A4 *landscape*, skrip Google Form (`.gs`), dan template distribusi WhatsApp. |
-| `/skripsi-help` | Panduan ringkas alur perintah, kode audit, dan aturan validasi utama. |
-
----
-
-## Dukungan Output & Standar Penulisan
-
-### 1. Generator Dokumen Word (`/skripsi-docx`)
-- Mendukung keluaran **Praproposal**, **Proposal**, **Skripsi Final**, dan **Kanvas Desain Riset** dari template bawaan di `skills/skripsi-docx/resources/templates/`.
-- Mendukung persamaan matematika **OMML** (`$...$` / `$$...$$`), tautan referensi **hyperlink** aktif, *restart* penomoran daftar antarbagian, caption **Daftar Tabel/Gambar** otomatis, serta rendering diagram (`mmdc` → `dot` → `Pillow`).
-
-### 2. Kontrol Proyek LaTeX (`/skripsi-latex`)
-- Dirancang untuk bekerja langsung dengan template LaTeX dari **[aryoxp/skripsi-latex](https://github.com/aryoxp/skripsi-latex)**:
-  - `status` & `doctor` — memeriksa metadata, mode dokumen, *placeholder*, dan kelengkapan paket LaTeX.
-  - `set-meta` & `sync-all` — menyinkronkan metadata, bagian awal, dan bab Markdown ke berkas `.tex` (mode `--mode proposal` Bab 1–3 maupun `--mode skripsi` Bab 1–6).
-  - `bib`, `render-diagram`, `audit`, `build`, & `clean` — manajemen BibTeX Harvard-Anglia, ekspor diagram ke `babs/images/`, audit naskah, dan kompilasi PDF (`pdflatex` → `bibtex` → `pdflatex` × 2).
-
-### 3. Standar Empiris Bab 4–5 (Naskah Akhir)
-Untuk menjaga keterlacakan hasil dari rancangan penelitian, penyusunan Bab 4–5 menegakkan 5 komponen utama:
-1. **Statistika deskriptif lengkap** atas data yang terkumpul.
-2. **Uji prasyarat/asumsi & uji inferensial** yang selaras dengan metode analisis dan menjawab tiap rumusan masalah.
-3. **Interpretasi hasil** yang tegas dan objektif terhadap hipotesis.
-4. **Visualisasi wajib sesuai jenis uji** (`boxplot` untuk uji beda, *correlation heatmap* untuk uji korelasi, dan plot regresi/linear untuk uji pengaruh).
-5. **Pembahasan berbasis bukti** yang menjelaskan *mengapa* temuan terjadi berdasarkan data observasi lapangan/eksperimen dan literatur terkait.
-
----
-
-## Prasyarat Lingkungan
-
-### Python (untuk `/skripsi-docx`, `/skripsi-survey`, & Diagram)
+### 1. Wajib *(Biar Bisa Bikin Word, Rumus Rapi, & Grafik)*
+- **Python 3.10+** dan **Git** (buat nyimpen riwayat revisi & kerja bareng tim).
+- Jalankan sekali perintah ini buat masang kebutuhan dasar:
 
 ```powershell
 pip install -r skills/skripsi-docx/requirements.txt
 ```
 
-### LaTeX (opsional, untuk kompilasi lokal `/skripsi-latex`)
+### 2. Sangat Disarankan *(Biar Bisa Cari & Unduh Paper Otomatis)*
+- Pasang plugin **Scientific Literature** dari Marketplace Antigravity biar agent bisa langsung nyari jurnal, ngunduh PDF gratis ke `referensi/cadangan/`, baca isi paper, dan ngecek kebenaran kutipanmu. *(Kalau nggak dipasang, kamu tetap bisa pakai pencarian web dan masukin PDF manual.)*
 
-Pasang **MiKTeX** atau **TeX Live**, lalu cek kesiapan paket melalui:
-
-```powershell
-python skills/skripsi-latex/scripts/latex_tool.py doctor
-```
-
-Pada MiKTeX, paket tambahan yang umumnya perlu dipasang sekali di awal:
-
-```powershell
-miktex packages install csquotes nowidow chngcntr tocloft parskip bera fancyvrb appendix carlito
-```
+### 3. Opsional *(Tambahan Kalau Pengen Makin Mantap)*
+- **Microsoft Word (Windows):** buat langsung memperbarui nomor halaman Daftar Isi, Daftar Tabel, Daftar Gambar, dan Daftar Lampiran secara otomatis pakai tambahan `--update-fields`.
+- **LaTeX (MiKTeX atau TeX Live):** cukup dipasang kalau kamu pilih jalur cetak PDF lewat `/skripsi-latex`. Cek kesiapannya lewat:
+  ```powershell
+  python skills/skripsi-latex/scripts/latex_tool.py doctor
+  ```
+  Kalau pakai MiKTeX, ini paket yang biasa perlu dipasang sekali:
+  ```powershell
+  miktex packages install csquotes nowidow chngcntr tocloft parskip bera fancyvrb appendix carlito
+  ```
+- **Mermaid CLI (`mmdc`) atau Graphviz (`dot`):** bikin bagan alur terlihat makin rapi. Nggak punya? Aman, sudah ada pengganti otomatis bawaan.
 
 ---
 
-## Kredit
-
-- **Template LaTeX (`skripsi-latex`):** Ir. Aryo Pinandito, S.T., M.MT, Ph.D — [aryoxp/skripsi-latex](https://github.com/aryoxp/skripsi-latex)
-- **Repositori Plugin (`riset-loh-ya`):** [Ranoes/riset-loh-ya](https://github.com/Ranoes/riset-loh-ya)
+<p align="center">
+  <sub><i>"Loh ya, bersiaplah..." — Mas Rusdi udah mulai nulis Bab 1, Mas Fuad udah nyebar kuesioner, kamu kapan? Salam hangat dari Kekaisaran Ngawi.</i></sub>
+</p>
